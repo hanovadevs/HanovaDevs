@@ -1,4 +1,5 @@
 import { junkoProject } from './junkoProject.js'
+import { eztaxationProject } from './eztaxationProject.js'
 
 const screenshot = id => `/case-studies/${id}-desktop.webp`
 
@@ -107,4 +108,5 @@ export const featuredProjects = [
     ],
   },
   junkoProject,
+  eztaxationProject,
 ].map(project => ({ ...project, featured: true, path: `/projects/${project.id}`, reviewedAt: project.reviewedAt || '2026-10-30', evidenceLabel: project.evidenceLabel || 'Company-supplied screenshot', imageAlt: project.imageAlt || `${project.title} ${project.adminOnly ? 'administrative dashboard' : 'homepage'} screenshot` }))

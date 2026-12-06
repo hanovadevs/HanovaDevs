@@ -1,5 +1,7 @@
 {
   "routes": [
+    { "src": "^/team/faizan-javed/?$", "headers": { "Location": "/team/faizan-ahmad" }, "status": 308 },
+    { "src": "^/projects/eztaxation/?$", "dest": "/projects/eztaxation/index.html" },
     { "src": "^/products/mojym/?$", "dest": "/products/mojym/index.html" },
     { "src": "^/products/mojym/how-to-use/?$", "dest": "/products/mojym/how-to-use/index.html" },
     {
@@ -206,8 +208,8 @@
       "dest": "/team/noor-fatima/index.html"
     },
     {
-      "src": "^/team/faizan-javed/?$",
-      "dest": "/team/faizan-javed/index.html"
+      "src": "^/team/faizan-ahmad/?$",
+      "dest": "/team/faizan-ahmad/index.html"
     },
     {
       "src": "^/projects/?$",

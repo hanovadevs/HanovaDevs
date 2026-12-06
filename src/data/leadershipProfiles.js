@@ -54,7 +54,7 @@ const profiles = {
       ['What does Noor’s business-analysis role involve?', 'Her business-analysis role focuses on understanding business needs, clarifying requirements and connecting those requirements with product, design and delivery discussions. It complements her marketing and audience-focused work.'],
     ],
   },
-  'faizan-javed': {
+  'faizan-ahmad': {
     intro: 'Good engineering makes an idea usable and maintainable. Faizan’s technology role connects the requirements of a project with technical decisions the team can review, implement and support.',
     headline: 'Thoughtful engineering. Practical decisions.',
     approach: 'Choose technology around the problem, not the other way around. A clear understanding of requirements, dependencies and testing conditions supports decisions that a team can maintain.',
@@ -64,7 +64,7 @@ const profiles = {
       ['Quality & handover', 'Keeping testing, documentation and support requirements part of the engineering conversation.'],
     ],
     questions: [
-      ['Who is Faizan Javed at HanovaDevs?', 'Faizan Javed is the Chief Technology Officer, or CTO, of HanovaDevs. His role focuses on technical direction and software engineering decisions.'],
+      ['Who is Faizan Ahmad at HanovaDevs?', 'Faizan Ahmad is the Chief Technology Officer, or CTO, of HanovaDevs. His role focuses on technical direction and software engineering decisions.'],
       ['What does CTO stand for?', 'CTO stands for Chief Technology Officer, a leadership role concerned with technology direction and engineering.'],
       ['How are technology choices made for a project?', 'Technology choices should follow project requirements, integration needs, operating constraints and maintainability. The team agrees the implementation approach during scoping.'],
       ['Does the technical approach include testing?', 'Testing and handover requirements belong in the project scope. The relevant workflows, acceptance conditions and support arrangements are agreed before delivery.'],

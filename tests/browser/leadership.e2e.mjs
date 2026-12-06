@@ -9,7 +9,7 @@ test('leadership cards load the correct portraits, fit the viewport and remain a
   const team = page.locator('#leadership')
   await team.scrollIntoViewIfNeeded()
   await expect(team.getByRole('article')).toHaveCount(4)
-  for (const [name, role] of [['Ali Haider', 'Founder & CEO'], ['Hira Maqsood', 'Co-founder & COO'], ['Noor Fatima', 'CMO & Business Analyst'], ['Faizan Javed', 'CTO']]) {
+  for (const [name, role] of [['Ali Haider', 'Founder & CEO'], ['Hira Maqsood', 'Co-founder & COO'], ['Noor Fatima', 'CMO & Business Analyst'], ['Faizan Ahmad', 'CTO']]) {
     const card = team.getByRole('article', { name })
     await card.scrollIntoViewIfNeeded()
     await expect(card.getByRole('heading', { name })).toBeVisible()

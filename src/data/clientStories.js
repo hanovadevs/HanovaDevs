@@ -1,8 +1,9 @@
 import { caseStudyById, caseStudies } from './caseStudies.js'
 import { company } from './company.js'
 
-export const clientStoriesUpdatedAt = '2026-11-06'
+export const clientStoriesUpdatedAt = '2026-12-06'
 export const clientStories = [
+
   {
     id: 'growtech', title: 'GrowTech Advertising', category: 'Agency & operations', tone: 'mint',
     projectIds: ['growtech-website', 'growtech-crm'],
@@ -66,6 +67,13 @@ export const clientStories = [
     intro: 'An interactive learning experience with a clear play-money purpose.',
     focus: 'The platform connects a simulator introduction, probability calculator and educational reading. The website identifies its audience as adults 21+ and does not offer real-money wagering or cash prizes.',
     delivered: ['Interactive learning website', 'Public odds calculator', 'Educational content'],
+  },
+  {
+    id: 'eztaxation', title: 'EZ Tax & Accounting Center', category: 'Professional services', tone: 'blue', projectIds: ['eztaxation'],
+    owner: null, role: null,
+    intro: 'A clear starting point for tax, accounting and document-support enquiries.',
+    focus: 'Service discovery, a five-step public intake guide and client sign-in entry points connect the public experience. No private tax records were accessed for this case study.',
+    delivered: ['Professional services website', 'Tax-intake guidance', 'Client access entry points'],
   },
 ].map(story => ({ ...story, projects: story.projectIds.map(id => caseStudyById[id]), image: caseStudyById[story.projectIds[0]].cardImage }))
 

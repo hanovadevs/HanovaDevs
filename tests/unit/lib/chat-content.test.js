@@ -14,7 +14,7 @@ describe('Aria reviewed knowledge', () => {
   it.each([
     ['Who is Noor Fatima?', 'Business Analyst', '/team/noor-fatima'],
     ['Who is Hira Maqsood?', 'co-founder', '/team/hira-maqsood'],
-    ['Who is Faizan Javed?', 'Chief Technology Officer', '/team/faizan-javed'],
+    ['Who is Faizan Ahmad?', 'Chief Technology Officer', '/team/faizan-ahmad'],
     ['When was HanovaDevs founded?', '2022', '/about'],
     ['Can I download Eunoia?', 'Available on Microsoft Store', '/products/eunoia'],
     ['When is Omnai launching?', 'No public release date', '/products/omnai'],

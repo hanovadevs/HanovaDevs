@@ -7,7 +7,7 @@ afterEach(cleanup)
 describe('Leadership cards', () => {
   it('pairs every supplied name with the correct leadership title', () => {
     render(<LeadershipTeam />)
-    for (const [name, role] of [['Ali Haider', 'Founder & CEO'], ['Hira Maqsood', 'Co-founder & COO'], ['Noor Fatima', 'Co-founder, CMO & Business Analyst'], ['Faizan Javed', 'CTO']]) {
+    for (const [name, role] of [['Ali Haider', 'Founder & CEO'], ['Hira Maqsood', 'Co-founder & COO'], ['Noor Fatima', 'Co-founder, CMO & Business Analyst'], ['Faizan Ahmad', 'CTO']]) {
       const card = screen.getByRole('article', { name })
       expect(within(card).getByRole('heading', { level: 3 })).toHaveTextContent(name)
       expect(within(card).getByText(role, { exact: true })).toBeInTheDocument()
@@ -19,7 +19,7 @@ describe('Leadership cards', () => {
     const { container } = render(<LeadershipTeam />)
     expect(container.querySelectorAll('img')).toHaveLength(4)
     expect(screen.getByAltText(/hira maqsood/i)).toHaveAttribute('src', '/people/hira-maqsood.webp')
-    expect(screen.getByAltText(/faizan javed/i)).toHaveAttribute('src', '/people/faizan-javed.webp')
+    expect(screen.getByAltText(/faizan ahmad/i)).toHaveAttribute('src', '/people/faizan-javed.webp')
     expect(screen.getByAltText(/ali haider/i)).toHaveAttribute('src', '/people/ali-haider.webp')
     expect(screen.getByRole('img', { name: 'Noor Fatima, co-founder, CMO and Business Analyst at HanovaDevs' })).toHaveAttribute('src', '/people/noor-fatima.webp')
     expect(screen.getByAltText(/noor fatima/i)).toHaveAttribute('srcset', '/people/noor-fatima-480.webp 480w, /people/noor-fatima.webp 800w')

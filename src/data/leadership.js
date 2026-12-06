@@ -25,11 +25,11 @@ export const leadershipTeam = [
     knowsAbout: ['Brand direction', 'Marketing communication', 'Audience messaging', 'Business analysis', 'Business requirements'],
   },
   {
-    id: 'faizan-javed', name: 'Faizan Javed', role: 'CTO', jobTitle: 'Chief Technology Officer', focus: 'Technology & engineering',
+    id: 'faizan-ahmad', name: 'Faizan Ahmad', role: 'CTO', jobTitle: 'Chief Technology Officer', focus: 'Technology & engineering',
     image: '/people/faizan-javed.webp', smallImage: '/people/faizan-javed-480.webp',
-    alt: 'Faizan Javed, CTO of HanovaDevs', tone: 'blue', profile: '/team/faizan-javed',
-    entityId: `${company.url}/team/faizan-javed#person`,
-    description: 'Faizan Javed is the Chief Technology Officer of HanovaDevs. His role focuses on technical direction, engineering decisions and connecting software implementation with project requirements.',
+    alt: 'Faizan Ahmad, CTO of HanovaDevs', tone: 'blue', profile: '/team/faizan-ahmad',
+    entityId: `${company.url}/team/faizan-ahmad#person`,
+    description: 'Faizan Ahmad is the Chief Technology Officer of HanovaDevs. His role focuses on technical direction, engineering decisions and connecting software implementation with project requirements.',
     knowsAbout: ['Technical direction', 'Software engineering', 'Implementation planning'],
   },
 ]

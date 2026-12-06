@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-  <url><loc>https://www.hanovadevs.com/</loc><lastmod>2026-11-23</lastmod></url>
+  <url><loc>https://www.hanovadevs.com/</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://www.hanovadevs.com/services</loc><lastmod>2026-11-05</lastmod></url>
   <url><loc>https://www.hanovadevs.com/about</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://www.hanovadevs.com/student-builder-program</loc><lastmod>2026-10-13</lastmod></url>
   <url><loc>https://www.hanovadevs.com/team/ali-haider</loc><lastmod>2026-10-13</lastmod></url>
   <url><loc>https://www.hanovadevs.com/team/hira-maqsood</loc><lastmod>2026-10-13</lastmod></url>
   <url><loc>https://www.hanovadevs.com/team/noor-fatima</loc><lastmod>2026-11-23</lastmod></url>
-  <url><loc>https://www.hanovadevs.com/team/faizan-javed</loc><lastmod>2026-10-13</lastmod></url>
-  <url><loc>https://www.hanovadevs.com/projects</loc><lastmod>2026-11-06</lastmod></url>
-  <url><loc>https://www.hanovadevs.com/reviews</loc><lastmod>2026-11-06</lastmod></url>
+  <url><loc>https://www.hanovadevs.com/team/faizan-ahmad</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://www.hanovadevs.com/projects</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://www.hanovadevs.com/reviews</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://www.hanovadevs.com/products</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://www.hanovadevs.com/products/eunoia</loc><lastmod>2026-10-13</lastmod></url>
   <url><loc>https://www.hanovadevs.com/products/omnai</loc><lastmod>2026-10-13</lastmod></url>
@@ -28,6 +28,7 @@
   <url><loc>https://www.hanovadevs.com/projects/crown-crm</loc><lastmod>2026-10-30</lastmod><image:image><image:loc>https://www.hanovadevs.com/case-studies/crown-crm-desktop.webp</image:loc></image:image></url>
   <url><loc>https://www.hanovadevs.com/projects/zozo</loc><lastmod>2026-10-30</lastmod><image:image><image:loc>https://www.hanovadevs.com/case-studies/zozo-desktop.webp</image:loc></image:image><image:image><image:loc>https://www.hanovadevs.com/case-studies/zozo-phones.webp</image:loc></image:image><image:image><image:loc>https://www.hanovadevs.com/case-studies/zozo-vehicles.webp</image:loc></image:image><image:image><image:loc>https://www.hanovadevs.com/case-studies/zozo-brands.webp</image:loc></image:image><image:image><image:loc>https://www.hanovadevs.com/case-studies/zozo-compare.webp</image:loc></image:image><image:image><image:loc>https://www.hanovadevs.com/case-studies/zozo-detail.webp</image:loc></image:image></url>
   <url><loc>https://www.hanovadevs.com/projects/junko-bodie-roulette</loc><lastmod>2026-11-06</lastmod><image:image><image:loc>https://www.hanovadevs.com/case-studies/junko-bodie-roulette-desktop.webp</image:loc></image:image><image:image><image:loc>https://www.hanovadevs.com/case-studies/junko-bodie-roulette-simulator.webp</image:loc></image:image><image:image><image:loc>https://www.hanovadevs.com/case-studies/junko-bodie-roulette-calculator.webp</image:loc></image:image><image:image><image:loc>https://www.hanovadevs.com/case-studies/junko-bodie-roulette-learning.webp</image:loc></image:image></url>
+  <url><loc>https://www.hanovadevs.com/projects/eztaxation</loc><lastmod>2026-12-06</lastmod><image:image><image:loc>https://www.hanovadevs.com/case-studies/eztaxation-desktop.webp</image:loc></image:image><image:image><image:loc>https://www.hanovadevs.com/case-studies/eztaxation-desktop.webp</image:loc></image:image><image:image><image:loc>https://www.hanovadevs.com/case-studies/eztaxation-services.webp</image:loc></image:image><image:image><image:loc>https://www.hanovadevs.com/case-studies/eztaxation-journey.webp</image:loc></image:image></url>
   <url><loc>https://www.hanovadevs.com/projects/earthsync</loc><lastmod>2026-10-30</lastmod><image:image><image:loc>https://www.hanovadevs.com/case-studies/earthsync-desktop.webp</image:loc></image:image></url>
   <url><loc>https://www.hanovadevs.com/projects/terrasol</loc><lastmod>2026-10-30</lastmod><image:image><image:loc>https://www.hanovadevs.com/case-studies/terrasol-desktop.webp</image:loc></image:image></url>
   <url><loc>https://www.hanovadevs.com/projects/crown</loc><lastmod>2026-10-30</lastmod><image:image><image:loc>https://www.hanovadevs.com/case-studies/crown-desktop.webp</image:loc></image:image></url>

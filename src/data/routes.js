@@ -15,6 +15,7 @@ export const publicRoutes = [
   ...journalPosts.map(post => `/journal/${post.slug}`),
 ]
 export const routeModifiedAt = route => {
+  if (['/', '/projects', '/team/faizan-ahmad'].includes(route)) return '2026-12-06'
   if (['/about', '/products'].includes(route)) return '2026-11-27'
   if (route.startsWith('/products/mojym') || ['/products', '/about', '/team/noor-fatima'].includes(route)) return '2026-11-23'
   if (route === '/news') return newsUpdatedAt
@@ -27,6 +28,7 @@ export const routeModifiedAt = route => {
   return route === '/contact' ? '2026-10-17' : null
 }
 export const legacyRedirects = [
+  ['/team/faizan-javed', '/team/faizan-ahmad'],
   ['/privacy', '/privacy-policy'], ['/terms', '/terms-of-service'], ['/blog', '/journal'],
   ...journalPosts.map(post => [`/blog/${post.slug}`, `/journal/${post.slug}`]),
   ...retiredJournalSlugs.flatMap(slug => [[`/journal/${slug}`, '/journal'], [`/blog/${slug}`, '/journal']]),
