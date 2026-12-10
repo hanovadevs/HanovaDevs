@@ -46,10 +46,13 @@ function CoursePage({ course }) {
     <header className="hiwa-hero hiwa-course-hero">
       <div className="container">
         <nav aria-label="Breadcrumb" className="hiwa-crumb"><Link to="/">Home</Link><span aria-hidden="true">/</span><Link to={academyPath}>Training</Link><span aria-hidden="true">/</span><span aria-current="page">{course.title}</span></nav>
-        <div className="hiwa-hero__grid">
-          <div><p className="hiwa-kicker">{academyTracks[course.track].title} · {course.id}</p>
+        <div className="hiwa-hero__grid hiwa-course-hero__grid">
+          <div className="hiwa-course-hero__copy"><p className="hiwa-kicker">{academyTracks[course.track].title} · {course.id}</p>
             <h1>{course.title}</h1><p className="hiwa-lede">{course.description}</p>
             <div className="hiwa-actions"><a className="btn btn-primary" href="#curriculum">Read full curriculum <span aria-hidden="true">↓</span></a><a className="hiwa-inline" href="#training-enquiry" onClick={() => setKind('individual')}>Register interest <span aria-hidden="true">↗</span></a></div>
+          </div>
+          <div className="hiwa-course-hero__visual">
+            <img src={course.image} width="480" height="480" alt="" fetchPriority="high" />
           </div>
           <aside className="hiwa-fact-sheet" aria-label="Course at a glance">
             <p className="hiwa-kicker">Course at a glance <span>Upcoming</span></p>

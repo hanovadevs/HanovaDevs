@@ -116,14 +116,23 @@
 .hiwa-form__success,.hiwa-form__error { margin-top: 1rem; padding: .75rem; border-radius: 8px; background: #e2f2e5; }
 .hiwa-form__error { background: #f9ebe5; color: #7a301d !important; }
 .hiwa-course-hero { padding-top: calc(var(--header-height) + 1.5rem); }
+.hiwa-course-hero__grid { row-gap: clamp(1.35rem,3vw,2.25rem); }
+.hiwa-course-hero__copy { min-width: 0; }
+.hiwa-course-hero__copy h1 { overflow-wrap: anywhere; }
+.hiwa-course-hero__visual { min-width: 0; overflow: hidden; border-radius: 22% 12px 17% 12px / 17% 12px 14% 12px; background: #dce9e0; }
+.hiwa-course-hero__visual img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: center; }
 .hiwa-crumb { display: flex; flex-wrap: wrap; gap: .4rem .7rem; align-items: center; margin-bottom: clamp(1.2rem,4vw,3rem); font-size: .88rem; color: var(--hiwa-copy); }
 .hiwa-crumb a { color: var(--hiwa-accent); min-height: 44px; display: inline-flex; align-items: center; text-decoration: underline; text-underline-offset: .2em; }
 .hiwa-fact-sheet { background: #fff; padding: clamp(1rem,2.7vw,2rem); border: 1px solid var(--hiwa-line); border-radius: 14px; }
+.hiwa-course-hero__grid > .hiwa-fact-sheet { grid-column: 1 / -1; }
 .hiwa-fact-sheet .hiwa-kicker { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .4rem; }
 .hiwa-fact-sheet dl { margin-bottom: .85rem; }
 .hiwa-fact-sheet dl > div { padding-block: .52rem; border-top: 1px solid var(--hiwa-line); }
 .hiwa-fact-sheet dt { font-size: .84rem; color: var(--hiwa-copy); }.hiwa-fact-sheet dd { font-weight: 750; color: var(--hiwa-ink); }
 .hiwa-fact-sheet > p:last-child { font-size: .88rem; }
+@media (min-width: 761px) {
+  .hiwa-course-hero__grid .hiwa-fact-sheet dl { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)) minmax(0,1.25fr); gap: clamp(.65rem,2vw,1.6rem); }
+}
 .hiwa-course-layout { display: grid; grid-template-columns: minmax(11rem,.29fr) minmax(0,1fr); gap: clamp(1.5rem,5vw,5rem); align-items: start; padding-block: clamp(1.7rem,5vw,4rem); }
 .hiwa-course-nav { position: sticky; top: calc(var(--header-height) + 1rem); padding: .85rem 0; border-top: 2px solid var(--hiwa-line); }
 .hiwa-course-nav div { display: grid; }

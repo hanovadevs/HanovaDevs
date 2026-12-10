@@ -8,7 +8,7 @@ export const academyTracks = {
   industry: { title: 'Industry-specific programs', description: 'Practical simulations based on the way your sector works.' },
 }
 export const courses = courseSpecifications.map(course => ({
-  ...course, path: `${academyPath}/${course.slug}`,
+  ...course, path: `${academyPath}/${course.slug}`, image: `/academy/courses/${course.slug}.webp`,
 }))
 const coursesBySlug = new Map(courses.map(course => [course.slug, course]))
 export const getCourse = slug => coursesBySlug.get(slug)

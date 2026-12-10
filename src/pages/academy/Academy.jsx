@@ -41,7 +41,7 @@ function AcademyVisual() {
 export function CourseCard({ course, heading: Heading = 'h3' }) {
   return <li><article className={`hiwa-card hiwa-card--${course.track}`}>
     <header className="hiwa-card__head">
-      <img className="hiwa-card__art" src={`/academy/courses/${course.slug}.webp`} width="480" height="480" alt="" loading="lazy" decoding="async" />
+      <img className="hiwa-card__art" src={course.image} width="480" height="480" alt="" loading="lazy" decoding="async" />
       <div className="hiwa-card__heading">
         <div className="hiwa-card__index"><span>{course.focus}</span><span>{course.id}</span></div>
         <Heading>{course.title}</Heading>

@@ -129,6 +129,11 @@ for (const route of publicRoutes) {
     assert.equal(courseNode.description, course.result)
     assert.equal(courseNode.timeRequired, `PT${course.hours}H`)
     assert(!courseNode.offers && !courseNode.hasCourseInstance, 'Upcoming programs must not imply scheduled or bookable cohorts')
+    const heroImage = document.querySelector('.hiwa-course-hero__visual img')
+    assert.equal(heroImage.getAttribute('src'), course.image, `${route}: course hero reuses the matching card image`)
+    assert.equal(heroImage.getAttribute('fetchpriority'), 'high')
+    assert.equal(heroImage.getAttribute('alt'), '', 'The course title remains the accessible label')
+    await checkAsset(course.image)
     const modules = [...document.querySelectorAll('.hiwa-modules details')]
     assert.equal(modules.length, 6)
     for (const [index, module] of course.modules.entries()) {
