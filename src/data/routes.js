@@ -6,6 +6,7 @@ import { projectWorkflows } from './projectWorkflows.js'
 import { newsUpdatedAt } from './news.js'
 import { clientStoriesUpdatedAt } from './clientStories.js'
 import { servicesReviewedAt } from './serviceExperiences.js'
+import { academyRoutes } from './academy/index.js'
 
 export const serviceIds = services.map(service => service.id)
 export const publicRoutes = [
@@ -13,9 +14,11 @@ export const publicRoutes = [
   '/products/eunoia/privacy', '/contact', '/calculator', '/journal', '/research', '/news', '/stack', ...caseStudies.map(study => study.path), ...projectWorkflows.map(workflow => workflow.path),
   '/privacy-policy', '/terms-of-service', ...serviceIds.map(id => `/services/${id}`),
   ...journalPosts.map(post => `/journal/${post.slug}`),
+  ...academyRoutes,
 ]
 export const routeModifiedAt = route => {
-  if (['/', '/projects', '/team/faizan-ahmad'].includes(route)) return '2026-12-06'
+  if (route === '/' || academyRoutes.includes(route)) return '2026-12-10'
+  if (['/projects', '/team/faizan-ahmad'].includes(route)) return '2026-12-06'
   if (['/about', '/products'].includes(route)) return '2026-11-27'
   if (route.startsWith('/products/mojym') || ['/products', '/about', '/team/noor-fatima'].includes(route)) return '2026-11-23'
   if (route === '/news') return newsUpdatedAt

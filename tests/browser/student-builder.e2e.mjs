@@ -55,7 +55,9 @@ test('program is discoverable from homepage, About, News, header and footer', as
   for (const path of ['/', '/about', '/news']) {
     await page.goto(path)
     await expect(page.locator('.program-spotlight').getByRole('link')).toHaveAttribute('href', builderProgram.path)
-    await expect(page.locator('header').first().getByRole('link', { name: 'Builders', exact: true })).toHaveAttribute('href', builderProgram.path)
+    await page.getByRole('button', { name: 'More', exact: true }).click()
+    await expect(page.locator('#more-menu').getByRole('link', { name: /Builders/ })).toHaveAttribute('href', builderProgram.path)
+    await page.keyboard.press('Escape')
     await expect(page.locator('footer').getByRole('link', { name: 'Student Builder Program', exact: true })).toHaveAttribute('href', builderProgram.path)
   }
   await page.locator('.program-spotlight').getByRole('link').click()

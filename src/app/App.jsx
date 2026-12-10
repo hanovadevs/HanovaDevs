@@ -10,6 +10,8 @@ const Home = lazy(() => import('../pages/home/Home'))
 const Services = lazy(() => import('../pages/services/Services'))
 const About = lazy(() => import('../pages/company/About'))
 const StudentBuilderProgram = lazy(() => import('../pages/program/StudentBuilderProgram'))
+const Academy = lazy(() => import('../pages/academy/Academy'))
+const AcademyCourse = lazy(() => import('../pages/academy/AcademyCourse'))
 const HiraProfile = lazy(() => import('../pages/company/HiraProfile'))
 const TeamProfile = lazy(() => import('../pages/company/TeamProfile'))
 const Projects = lazy(() => import('../pages/projects/Projects'))
@@ -95,6 +97,8 @@ function App({ initialHome = null }) {
           <Route path="/services/:id" element={<ServiceDetail />} />
           <Route path="/about" element={<About />} />
           <Route path="/student-builder-program" element={<StudentBuilderProgram />} />
+          <Route path="/training" element={<Academy />} />
+          <Route path="/training/:slug" element={<AcademyCourse />} />
           <Route path="/team/hira-maqsood" element={<HiraProfile />} />
           <Route path="/team/:id" element={<TeamProfile />} />
           <Route path="/projects" element={<Projects />} />

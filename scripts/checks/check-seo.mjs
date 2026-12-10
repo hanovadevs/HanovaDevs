@@ -13,6 +13,8 @@ import { mojym } from '../../src/data/mojym.js'
 import { homeAnswers } from '../../src/data/homeAnswers.js'
 import { newsArticles, newsUpdatedAt } from '../../src/data/news.js'
 import { clientStories, clientStoriesUpdatedAt } from '../../src/data/clientStories.js'
+import { academyFaqs, academyName, academyPath, courses } from '../../src/data/academy/index.js'
+import { deliveryStandard } from '../../src/data/academy/curricula.js'
 
 const config = JSON.parse(await readFile('vercel.json', 'utf8'))
 const checkedAssets = new Set()
@@ -60,6 +62,7 @@ for (const route of publicRoutes) {
   }
   assert(!JSON.stringify(schemas).match(/aggregateRating|ratingValue|streetAddress|"award"/), `${route}: evidence-safe schema`)
   if (route === '/') {
+    assert(document.querySelector(`main a[href="${academyPath}"]`), 'Homepage links to the training academy')
     assert.equal(document.querySelector('.hero__glass-img').getAttribute('src'), '/hero-ecosystem-1672.webp')
     assert.equal(document.querySelector('.hero__glass-img').getAttribute('fetchpriority'), 'high')
     assert.equal(document.querySelectorAll('.hero__headline-line').length, 2)
@@ -67,6 +70,34 @@ for (const route of publicRoutes) {
     for (const answer of homeAnswers) assert(document.querySelector('.home-answers').textContent.includes(answer.answer), 'Visible answers match structured answers')
     for (const study of caseStudies) assert(document.querySelector(`#featured-projects a[href="${study.path}"]`), 'Homepage links directly to each case study')
     assert.equal(schemas[0]['@graph'].find(node => node['@type'] === 'FAQPage').mainEntity.length, homeAnswers.length)
+  }
+  if (route === academyPath) {
+    const graph = schemas[0]['@graph']
+    const list = graph.find(node => node['@type'] === 'ItemList')
+    assert.equal(list.numberOfItems, courses.length)
+    assert.deepEqual(list.itemListElement.map(item => item.url), courses.map(course => `${company.url}${course.path}`))
+    assert.equal(graph.find(node => node.name === academyName).parentOrganization['@id'], `${company.url}/#organization`)
+    for (const course of courses) assert(document.querySelector(`main #programs a[href="${course.path}"]`), `${course.path}: linked without JavaScript`)
+    for (const faq of academyFaqs) assert(document.querySelector('#academy-faq').textContent.includes(faq.answer))
+  }
+  const course = courses.find(item => item.path === route)
+  if (course) {
+    const graph = schemas[0]['@graph']
+    const courseNode = graph.find(node => node['@type'] === 'Course')
+    assert.equal(courseNode.name, course.title)
+    assert.equal(courseNode.description, course.result)
+    assert.equal(courseNode.timeRequired, `PT${course.hours}H`)
+    assert(!courseNode.offers && !courseNode.hasCourseInstance, 'Upcoming programs must not imply scheduled or bookable cohorts')
+    const modules = [...document.querySelectorAll('.hiwa-modules details')]
+    assert.equal(modules.length, 6)
+    for (const [index, module] of course.modules.entries()) {
+      for (const value of [module.title, module.duration, module.lab, ...module.topics, deliveryStandard.evidence]) assert(modules[index].textContent.includes(value), `${route}: missing module ${index + 1} content`)
+    }
+    const body = document.querySelector('main').textContent
+    for (const value of [course.duration, course.audience, course.prerequisites, ...course.outcomes, course.tools, course.trainer, course.workplaceCase, course.deliverables, course.measures, deliveryStandard.completion, deliveryStandard.adoption]) assert(body.includes(value), `${route}: missing curriculum requirement`)
+    assert.equal(document.querySelectorAll('.hiwa-rubric tbody tr').length, 5)
+    for (const partner of course.related) assert(document.querySelector(`#related-programs a[href="${academyPath}/${partner}"]`))
+    assert.equal(document.querySelector('form.hiwa-form').getAttribute('method'), 'post')
   }
   if (route === '/news') {
     const list = schemas[0]['@graph'].find(node => node['@type'] === 'ItemList')

@@ -1,0 +1,70 @@
+import { test, expect } from '@playwright/test'
+import { readFileSync } from 'node:fs'
+
+test.beforeEach(async ({ context }) => {
+  await context.addCookies([{ name: 'hanova_consent', value: encodeURIComponent(JSON.stringify({ version: 1, analytics: false })), url: 'http://127.0.0.1:5173' }])
+})
+
+test('training catalogue filters, course content, keyboard controls and layout work together', async ({ page }) => {
+  const errors = []
+  page.on('pageerror', error => errors.push(error.message))
+  await page.goto('/training')
+  await expect(page.getByRole('heading', { name: 'Hanova Industry & Workforce Academy', level: 1 })).toBeVisible()
+  const noOverflow = () => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)
+  expect(await noOverflow()).toBe(true)
+  await expect(page.locator('#programs article')).toHaveCount(16)
+  await page.getByRole('combobox', { name: 'Track', exact: true }).selectOption('industry')
+  await expect(page.locator('#programs article')).toHaveCount(10)
+  await page.getByRole('combobox', { name: 'Duration', exact: true }).selectOption('4')
+  await expect(page.locator('#programs article')).toHaveCount(3)
+  await page.getByRole('searchbox', { name: 'Search programs' }).fill('nothing matches this')
+  await expect(page.getByText('No matching programs')).toBeVisible()
+  await page.getByRole('button', { name: 'Clear filters' }).click()
+  await page.getByRole('searchbox', { name: 'Search programs' }).fill('power bi')
+  await expect(page.locator('#programs article')).toHaveCount(1)
+  await page.getByRole('link', { name: 'View Data & Business Intelligence curriculum' }).click()
+  await expect(page).toHaveURL(/\/training\/data-business-intelligence$/)
+  expect(await noOverflow()).toBe(true)
+  await page.getByRole('link', { name: 'Read full curriculum' }).click()
+  await expect(page).toHaveURL(/#curriculum$/)
+  await page.getByRole('button', { name: 'Expand all' }).click()
+  await expect(page.locator('#curriculum details[open]')).toHaveCount(6)
+  await page.getByRole('button', { name: 'Collapse all' }).click()
+  const first = page.locator('#curriculum summary').first()
+  await first.focus()
+  await page.keyboard.press('Enter')
+  await expect(page.locator('#curriculum details[open]')).toHaveCount(1)
+  await expect(page.getByText('Decision audience and metric purpose')).toBeVisible()
+  await page.addScriptTag({ content: readFileSync('node_modules/axe-core/axe.min.js', 'utf8') })
+  const violations = await page.evaluate(async () => (await window.axe.run(document.querySelector('.hiwa'))).violations.filter(item => ['serious', 'critical'].includes(item.impact)).map(item => ({ id: item.id, nodes: item.nodes.map(node => node.target) })))
+  expect(violations).toEqual([])
+  expect(errors).toEqual([])
+})
+
+test('course enquiry passes purpose and program, retains drafts and handles success truthfully', async ({ page, request }, info) => {
+  const invalid = await request.post('/api/academy-enquiry', { headers: { 'x-forwarded-for': `hiwa-browser-${info.project.name}` }, data: { consent: false } })
+  expect(invalid.status()).toBe(400)
+  const submissions = []
+  await page.route('**/api/academy-enquiry', async route => {
+    submissions.push(route.request().postDataJSON())
+    await route.fulfill(submissions.length === 1
+      ? { status: 503, json: { error: 'The form is temporarily unavailable.' } }
+      : { status: 202, json: { message: 'Your enquiry has been sent. This does not reserve a seat or confirm a booking.' } })
+  })
+  await page.goto('/training/smart-factory')
+  await page.getByRole('link', { name: 'Enquire about corporate delivery' }).click()
+  await expect(page.getByLabel('Enquiry type')).toHaveValue('corporate')
+  await expect(page.locator('.hiwa-form select[name=course]')).toHaveValue('smart-factory')
+  await page.getByLabel('Full name').fill('Example visitor')
+  await page.getByLabel('Email address', { exact: true }).fill('visitor@example.test')
+  await page.getByLabel('What would you like us to know?').fill('Train a team of 12.')
+  await page.getByRole('checkbox', { name: /I agree/ }).check()
+  const send = page.getByRole('button', { name: 'Send academy enquiry' })
+  await send.click()
+  await expect(page.getByRole('alert')).toContainText('temporarily unavailable')
+  await expect(page.getByLabel('What would you like us to know?')).toHaveValue('Train a team of 12.')
+  await expect(page.getByRole('link', { name: 'Email contact@hanovadevs.com' })).toHaveAttribute('href', /Train%20a%20team%20of%2012/)
+  await send.click()
+  await expect(page.locator('.hiwa-form').getByRole('status')).toContainText('does not reserve a seat')
+  expect(submissions[1]).toMatchObject({ kind: 'corporate', course: 'smart-factory', consent: true })
+})

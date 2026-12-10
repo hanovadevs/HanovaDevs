@@ -45,6 +45,7 @@ Start with [the documentation index](docs/README.md) and [asset guidance](assets
 - Edit approved facts and page content in `src/data/`. Project case studies and workflows have separate data registries.
 - Routes live in `src/app/App.jsx`; public discovery routes live in `src/data/routes.js`. Update the SSR renderer and deployment routes when adding a page.
 - Use published root-relative image paths, not paths inside `assets/source/`. Preserve exact filename casing for Linux deployments.
+- Academy course specifications live in `src/data/academy/curricula.js`. The catalogue, curriculum template, course markup and sitemap use this inventory. When adding a program, add its slug to the training route rule in `vercel.json` and run the SEO checks. Add a `documents.pdf` path only once the public PDF exists. Only upcoming interest is supported: do not add price, accreditation or scheduled cohorts without approval.
 - Image scripts run from the root, for example `node scripts/assets/prepare-hira-portrait.mjs`. `npm run optimize:images` rebuilds the active product and brand WebPs; the production build prepares the hero and Stepsy variants automatically. Some optional generators require ignored local image masters.
 
 ## Validation and production build
@@ -65,6 +66,7 @@ With preview running in a separate terminal, `npm run test:prerender` checks eve
 ## Contact, Aria and monitoring
 
 - The contact page sends requests to FormSubmit for `contact@hanovadevs.com`. Mailbox activation and delivery must be checked separately; a mocked test is not proof of email delivery.
+- Academy enquiries use `/api/academy-enquiry`, the existing server-side SMTP environment, and the fixed company mailbox. Verify mailbox delivery after deployment. The form retains failed drafts and provides a direct email option without claiming that a booking exists.
 - Aria uses `/api/chat` and `/api/assistant-contact`. Its reviewed company knowledge is in `src/data/`; SMTP handoff runs server-side. Keep provider and SMTP credentials server-only. The assistant has a reviewed-answer fallback when the model provider is unavailable.
 - `/api/report-error` accepts browser error reports into server logs. External alerting and retention are separate operational setup, not a configured monitoring service.
 - The former admin pages and database client/schema are removed. Retired admin URLs resolve to the normal 404; there is no private shell to deploy. Remote database resources and historical data were not deleted.

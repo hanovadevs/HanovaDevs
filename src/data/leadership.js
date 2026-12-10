@@ -26,7 +26,8 @@ export const leadershipTeam = [
   },
   {
     id: 'faizan-ahmad', name: 'Faizan Ahmad', role: 'CTO', jobTitle: 'Chief Technology Officer', focus: 'Technology & engineering',
-    image: '/people/faizan-javed.webp', smallImage: '/people/faizan-javed-480.webp',
+    image: '/people/faizan-ahmad.webp', smallImage: '/people/faizan-ahmad-480.webp',
+    imageHeight: 1067, portraitPosition: 'center 35%',
     alt: 'Faizan Ahmad, CTO of HanovaDevs', tone: 'blue', profile: '/team/faizan-ahmad',
     entityId: `${company.url}/team/faizan-ahmad#person`,
     description: 'Faizan Ahmad is the Chief Technology Officer of HanovaDevs. His role focuses on technical direction, engineering decisions and connecting software implementation with project requirements.',

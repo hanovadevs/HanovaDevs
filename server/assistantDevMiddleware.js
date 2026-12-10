@@ -11,7 +11,7 @@ export function assistantDevApi() {
       }
       server.middlewares.use(async (req, res, next) => {
         const route = req.url?.split('?')[0]
-        if (route !== '/api/chat' && route !== '/api/assistant-contact') return next()
+        if (route !== '/api/chat' && route !== '/api/assistant-contact' && route !== '/api/academy-enquiry') return next()
         res.status = code => { res.statusCode = code; return res }
         res.json = body => { res.setHeader('Content-Type', 'application/json; charset=utf-8'); res.end(JSON.stringify(body)) }
         try {

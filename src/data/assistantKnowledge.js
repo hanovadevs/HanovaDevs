@@ -4,6 +4,7 @@ import { builderProgram } from './programOverview.js'
 import { stepsy } from './stepsy.js'
 
 export const assistantKnowledge = [
+  { id: 'hiwa', title: 'Hanova Industry & Workforce Academy', url: '/training', terms: 'hiwa training corporate workforce academy upskilling courses curriculum masterclass labs enrolment enrollment', text: 'The Hanova Industry & Workforce Academy (HIWA) is a HanovaDevs division developing practical professional and industry training in Pakistan. Its programs are upcoming: visitors can read the complete curricula, register interest or enquire about company training. Dates, venues and fees are not confirmed, and an enquiry does not book a seat.', followUps: ['What corporate training does HIWA offer?', 'How can I register interest in HIWA training?'] },
   { id: 'mojym', title: 'Mojym gym management CRM', url: '/products/mojym', terms: 'mojym gym fitness crm memberships fees attendance trainers classes salary receipts', text: 'Mojym is HanovaDevs gym management software for members, memberships, individual fees, attendance, invoices, recorded payments, trainers, classes, salaries and expenses. Request a guided walkthrough through Contact; application access requires provisioned sign-in. Payments are manually recorded, not automatically collected. The completed product includes dedicated reporting, enquiries/trials and CSV import/export. Completion was confirmed by HanovaDevs on 23 November 2026. Usage guide: /products/mojym/how-to-use.', followUps: ['How can I request a Mojym walkthrough?', 'Does Mojym collect payments automatically?'] },
   { id: 'planning', title: 'Planning a project', url: '/contact', terms: 'scope scoping process brief requirements start proposal', text: 'Start with your business goal, intended users and the problem you need to solve. A useful brief includes required features, integrations, existing assets, preferred timeline and budget if known. The team reviews the requirements before agreeing deliverables, pricing and support. What are you hoping to build?', followUps: ['What services do you offer?', 'How much will my project cost?'] },
   { id: 'mentors', title: 'Builder Program Mentors', url: `${builderProgram.path}#mentors`, terms: 'mentors mentor builders guidance feedback students', text: `The HanovaDevs leadership team supports the Student Builder Program with practical experience, feedback and collaboration: ${leadershipTeam.map(person => `${person.name} (${person.role})`).join('; ')}.`, followUps: ['What is the Student Builder Program?', 'Who leads HanovaDevs?'] },
@@ -27,7 +28,7 @@ const words = value => value.toLowerCase().match(/[a-z0-9]+/g)?.filter(word => !
 
 export function retrieveKnowledge(question, history = [], page = '/') {
   const current = words(question)
-  const namedEntity = /\b(stepsy|omnai|eunoia|ali|hira|noor|faizan|builder)\b/i
+  const namedEntity = /\b(stepsy|omnai|eunoia|ali|hira|noor|faizan|builder|hiwa|academy)\b/i
   const recentQuestions = history.filter(message => message.role === 'user').slice(-4).reverse()
   const previous = words((recentQuestions.find(message => namedEntity.test(message.content)) || recentQuestions[0])?.content || '')
   const followUp = /\b(it|its|they|their|that|those|more|launch|download|partner)\b/i.test(question)

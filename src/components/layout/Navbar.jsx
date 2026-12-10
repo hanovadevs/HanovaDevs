@@ -8,10 +8,11 @@ const navLinks = [
   { path: '/about', label: 'About' },
   { path: '/projects', label: 'Projects' },
   { path: '/products', label: 'Products' },
-  { path: '/student-builder-program', label: 'Builders' },
+  { path: '/training', label: 'Training' },
   {
-    label: 'Insights',
+    label: 'More',
     dropdown: [
+      { path: '/student-builder-program', label: 'Builders', desc: 'Explore the Student Builder Program', group: 'Learn & discover' },
       { path: '/journal', label: 'Journal', desc: 'Ideas and engineering perspectives', group: 'Learn & discover' },
       { path: '/research', label: 'Research Hub', desc: 'Original sources, clearly introduced', group: 'Learn & discover' },
       { path: '/news', label: 'News', desc: 'Technology and company updates', group: 'Learn & discover' },
@@ -128,8 +129,6 @@ export default function Navbar() {
   // Only dark hero surfaces need the inverse desktop logo and navigation colors.
   const isDarkPage = ['/about', '/research', '/journal', '/news'].includes(location.pathname)
     || location.pathname.startsWith('/journal/')
-  const isInsightsActive = ['/journal', '/reviews', '/research', '/news', '/stack', '/calculator'].some(p => location.pathname.startsWith(p))
-
   return (
     <header className={`navbar ${scrolled ? 'navbar--scrolled' : ''} ${isDarkPage && !scrolled ? 'navbar--dark' : ''} ${mobileOpen ? 'navbar--menu-open' : ''}`} id="main-nav">
       <div className="navbar__inner container">
@@ -157,16 +156,16 @@ export default function Navbar() {
             link.dropdown ? (
               <div key={link.label} className="navbar__dropdown-wrap" ref={dropdownRef} onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setDropdownOpen(false) }}>
                 <button
-                  className={`navbar__link navbar__link--dropdown ${isInsightsActive ? 'navbar__link--active' : ''}`}
+                  className={`navbar__link navbar__link--dropdown ${link.dropdown.some(item => isCurrent(location.pathname, item.path)) ? 'navbar__link--active' : ''}`}
                   onClick={() => setDropdownOpen(!dropdownOpen)}
                   onKeyDown={focusDropdown}
                   aria-expanded={dropdownOpen}
-                  aria-controls="insights-menu"
+                  aria-controls="more-menu"
                 >
                   {link.label}
                   <svg className={`navbar__chevron ${dropdownOpen ? 'navbar__chevron--open' : ''}`} width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><polyline points="6 9 12 15 18 9" /></svg>
                 </button>
-                <div id="insights-menu" hidden={!dropdownOpen} inert={!dropdownOpen} className={`navbar__dropdown ${dropdownOpen ? 'navbar__dropdown--open' : ''}`}>
+                <div id="more-menu" hidden={!dropdownOpen} inert={!dropdownOpen} className={`navbar__dropdown ${dropdownOpen ? 'navbar__dropdown--open' : ''}`}>
                   <p className="navbar__dropdown-intro">Explore ideas. Understand the work. Plan your next step.</p>
                   {resourceGroups.map(group => <div className="navbar__resource-group" key={group}><p className="navbar__group-label">{group}</p>{link.dropdown.filter(item => item.group === group).map(item => (
                     <Link key={item.path} to={item.path} aria-current={isCurrent(location.pathname, item.path) ? 'page' : undefined} className="navbar__dropdown-item">
@@ -213,7 +212,7 @@ export default function Navbar() {
           {navLinks.map((link, i) => (
             link.dropdown ? (
               <div key={link.label} className="mobile-menu__group">
-                <span className="mobile-menu__group-label">{link.label} & resources</span>
+                <span className="mobile-menu__group-label">{link.label}</span>
                 <div className="mobile-menu__resources">
                 {link.dropdown.map(item => (
                   <Link

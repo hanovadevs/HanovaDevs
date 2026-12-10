@@ -17,7 +17,8 @@ export default function LeadershipTeam() {
               <div className="leader-card__portrait">
                 <img src={member.image} srcSet={`${member.smallImage} 480w, ${member.image} 800w`}
                   sizes="(max-width: 560px) calc(100vw - 80px), (max-width: 1100px) 40vw, 260px"
-                  width="800" height="800" alt={member.alt} loading="lazy" decoding="async" />
+                  width="800" height={member.imageHeight ?? 800} style={member.portraitPosition && { objectPosition: member.portraitPosition }}
+                  alt={member.alt} loading="lazy" decoding="async" />
               </div>
               <div className="leader-card__info">
                 <p className="leader-card__role">{member.role}</p>

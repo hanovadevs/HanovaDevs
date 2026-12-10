@@ -1714,3 +1714,8 @@
   .services-teaser__card--featured .services-teaser__features { display: flex; }
   .services-teaser__featured-label { position: static; align-self: flex-start; order: -1; }
 }
+.home-hiwa { background: #e7f0e9; padding-block: clamp(1.6rem,4vw,2.7rem); }
+.home-hiwa__inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem 2.5rem; }
+.home-hiwa h2 { color: #102a30; font: 600 clamp(1.35rem,3vw,2.2rem)/1.2 var(--font-hero); letter-spacing: -.025em; }
+.home-hiwa p { color: #3b5559; margin-top: .4rem; max-width: 60ch; }
+.home-hiwa a { color: #08685d; text-decoration: underline; text-underline-offset: .22em; min-height: 44px; display: inline-flex; align-items: center; gap: .4em; font-weight: 750; }

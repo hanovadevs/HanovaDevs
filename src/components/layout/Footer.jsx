@@ -44,6 +44,7 @@ export default function Footer() {
     { path: '/services/ai-automation', label: 'AI Automation' },
     { path: '/about', label: 'About Us' },
     { path: '/student-builder-program', label: 'Student Builder Program' },
+    { path: '/training', label: 'Training & Development' },
     { path: '/projects', label: 'Projects' },
     { path: '/reviews', label: 'Client Stories & Reviews' },
   ]

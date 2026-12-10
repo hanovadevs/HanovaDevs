@@ -28,7 +28,7 @@ export default function TeamProfile({ memberId }) {
             {member.externalProfile && <a className="leader-profile__external" href={member.externalProfile} target="_blank" rel="noopener noreferrer">Visit {member.name.split(' ')[0]}’s personal website</a>}
           </div>
           <figure className="leader-profile__portrait">
-            <img src={member.image} srcSet={`${member.smallImage} 480w, ${member.image} 800w`} sizes="(max-width: 760px) 90vw, 400px" width="800" height="800" alt={member.alt} fetchPriority="high" />
+            <img src={member.image} srcSet={`${member.smallImage} 480w, ${member.image} 800w`} sizes="(max-width: 760px) 90vw, 400px" width="800" height={member.imageHeight ?? 800} style={member.portraitPosition && { objectPosition: member.portraitPosition }} alt={member.alt} fetchPriority="high" />
             <figcaption>{member.name} · {member.role}, HanovaDevs</figcaption>
           </figure>
         </div>
@@ -46,7 +46,7 @@ export default function TeamProfile({ memberId }) {
       </div></section>
       <section className="section leader-profile__related" aria-labelledby="profile-team"><div className="container">
         <p className="leader-profile__eyebrow">A shared direction</p><h2 id="profile-team">Meet the other people behind HanovaDevs.</h2>
-        <div className="leader-profile__team-grid">{leadershipProfiles.filter(person => person.id !== member.id).map(person => <Link key={person.id} to={person.profile} className="leader-profile__team-link"><img src={person.smallImage} width="96" height="96" alt={person.alt} loading="lazy" /><span><strong>{person.name}</strong><span>{person.role}</span></span></Link>)}</div>
+        <div className="leader-profile__team-grid">{leadershipProfiles.filter(person => person.id !== member.id).map(person => <Link key={person.id} to={person.profile} className="leader-profile__team-link"><img src={person.smallImage} width="96" height={Math.round((person.imageHeight ?? 800) * 96 / 800)} style={person.portraitPosition && { objectPosition: person.portraitPosition }} alt={person.alt} loading="lazy" /><span><strong>{person.name}</strong><span>{person.role}</span></span></Link>)}</div>
       </div></section>
     </div>
   )

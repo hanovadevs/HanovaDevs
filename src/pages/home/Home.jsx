@@ -193,6 +193,12 @@ export default function Home() {
 
       {/* ===== MISSION STATEMENT ===== */}
       <ProgramSpotlight />
+      <section className="home-hiwa" aria-labelledby="home-hiwa-title">
+        <div className="container home-hiwa__inner">
+          <div><h2 id="home-hiwa-title">Hanova Industry &amp; Workforce Academy</h2><p>Explore upcoming AI, automation and industry training programs for professionals and company teams in Pakistan.</p></div>
+          <Link to="/training">Explore training programs <span aria-hidden="true">↗</span></Link>
+        </div>
+      </section>
       <section className="mission-statement section">
         <div className="container">
           <div className="mission-statement__content reveal-up">

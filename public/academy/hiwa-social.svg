@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#e8f1ea"/>
+  <path d="M783 0H1200V630H695C753 494 756 365 738 219C725 125 732 55 783 0Z" fill="#173b3b"/>
+  <g font-family="Arial,sans-serif" fill="#102a30">
+    <text x="72" y="112" font-size="22" letter-spacing="4" font-weight="700" fill="#08685d">A DIVISION OF HANOVADEVS</text>
+    <text x="70" y="227" font-size="63" font-weight="700">Hanova Industry</text>
+    <text x="70" y="301" font-size="63" font-weight="700">&amp; Workforce</text>
+    <text x="70" y="375" font-size="63" font-weight="700">Academy</text>
+    <text x="72" y="446" font-size="27" fill="#3b5559">Practical technology training in Pakistan</text>
+    <text x="72" y="517" font-size="18" font-weight="700" letter-spacing="2" fill="#08685d">HANOVADEVS.COM/TRAINING</text>
+  </g>
+  <rect x="811" y="128" width="315" height="369" rx="19" fill="#b1c8b9"/>
+  <rect x="826" y="116" width="315" height="368" rx="19" fill="#f0f4e6"/>
+  <rect x="851" y="274" width="264" height="141" rx="10" fill="#fff"/>
+  <path d="M851 321H1115M851 366H1115" stroke="#c9ddd5"/>
+  <g font-family="Arial,sans-serif" fill="#173b3b">
+    <text x="852" y="159" font-size="18" font-weight="700" letter-spacing="3">HIWA / FIELD GUIDE</text>
+    <text x="852" y="216" font-size="30" font-weight="700">From lesson</text>
+    <text x="852" y="249" font-size="30" font-weight="700">to workplace.</text>
+    <text x="869" y="304" font-size="18">01   Map the work</text>
+    <text x="869" y="349" font-size="18">02   Build a prototype</text>
+    <text x="869" y="394" font-size="18">03   Test with evidence</text>
+  </g>
+</svg>

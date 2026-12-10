@@ -9,6 +9,8 @@ import Services from '../pages/services/Services'
 import ServiceDetail from '../pages/services/ServiceDetail'
 import About from '../pages/company/About'
 import StudentBuilderProgram from '../pages/program/StudentBuilderProgram'
+import Academy from '../pages/academy/Academy'
+import AcademyCourse from '../pages/academy/AcademyCourse'
 import HiraProfile from '../pages/company/HiraProfile'
 import TeamProfile from '../pages/company/TeamProfile'
 import Projects from '../pages/projects/Projects'
@@ -40,6 +42,8 @@ export function render(url) {
       <Route path="/" element={<Home />} /><Route path="/services" element={<Services />} />
       <Route path="/services/:id" element={<ServiceDetail />} /><Route path="/about" element={<About />} />
       <Route path="/student-builder-program" element={<StudentBuilderProgram />} />
+      <Route path="/training" element={<Academy />} />
+      <Route path="/training/:slug" element={<AcademyCourse />} />
       <Route path="/team/hira-maqsood" element={<HiraProfile />} />
       <Route path="/team/:id" element={<TeamProfile />} />
       <Route path="/projects" element={<Projects />} /><Route path="/projects/:id" element={<CaseStudy />} /><Route path="/projects/:id/:moduleId" element={<ProjectWorkflow />} /><Route path="/reviews" element={<Reviews />} />
