@@ -14,6 +14,7 @@ import { homeAnswers } from '../../src/data/homeAnswers.js'
 import { newsArticles, newsUpdatedAt } from '../../src/data/news.js'
 import { clientStories, clientStoriesUpdatedAt } from '../../src/data/clientStories.js'
 import { academyFaqs, academyName, academyPath, courses } from '../../src/data/academy/index.js'
+import { academyHeroImage, academyLabel, academyShortName } from '../../src/data/academy/identity.js'
 import { deliveryStandard } from '../../src/data/academy/curricula.js'
 
 const config = JSON.parse(await readFile('vercel.json', 'utf8'))
@@ -63,6 +64,9 @@ for (const route of publicRoutes) {
   assert(!JSON.stringify(schemas).match(/aggregateRating|ratingValue|streetAddress|"award"/), `${route}: evidence-safe schema`)
   if (route === '/') {
     assert(document.querySelector(`main a[href="${academyPath}"]`), 'Homepage links to the training academy')
+    assert(document.querySelector('#home-hiwa-title').textContent.includes(academyLabel))
+    assert.equal(organization.department.alternateName, academyShortName)
+    assert.equal(organization.department['@id'], `${company.url}${academyPath}#academy`)
     assert.equal(document.querySelector('.hero__glass-img').getAttribute('src'), '/hero-ecosystem-1672.webp')
     assert.equal(document.querySelector('.hero__glass-img').getAttribute('fetchpriority'), 'high')
     assert.equal(document.querySelectorAll('.hero__headline-line').length, 2)
@@ -77,7 +81,22 @@ for (const route of publicRoutes) {
     assert.equal(list.numberOfItems, courses.length)
     assert.deepEqual(list.itemListElement.map(item => item.url), courses.map(course => `${company.url}${course.path}`))
     assert.equal(graph.find(node => node.name === academyName).parentOrganization['@id'], `${company.url}/#organization`)
-    for (const course of courses) assert(document.querySelector(`main #programs a[href="${course.path}"]`), `${course.path}: linked without JavaScript`)
+    assert(document.title.includes(academyLabel), 'Academy title pairs the full name and acronym')
+    const hero = document.querySelector('.hiwa-workshop img')
+    assert.equal(hero.getAttribute('src'), academyHeroImage)
+    assert.equal(hero.getAttribute('fetchpriority'), 'high')
+    for (const variant of hero.getAttribute('srcset').split(',')) await checkAsset(variant.trim().split(' ')[0])
+    assert(document.querySelector('head link[rel="stylesheet"][href*="Academy"]'), 'Academy CSS is linked for no-JavaScript views')
+    for (const course of courses) {
+      const link = document.querySelector(`main #programs a[href="${course.path}"]`)
+      assert(link, `${course.path}: linked without JavaScript`)
+      const card = link.closest('article')
+      assert(card.classList.contains(`hiwa-card--${course.track}`), `${course.path}: correct card track`)
+      assert.equal(card.querySelectorAll('a').length, 1, `${course.path}: one curriculum link per card`)
+      assert.equal(card.querySelector('.hiwa-card__outcome dd').textContent, course.result)
+      assert.equal(card.querySelector('.hiwa-card__audience dd').textContent, course.audience)
+      assert.equal(card.querySelector('.hiwa-card__duration').textContent, `${course.days} days · ${course.hours} hours`)
+    }
     for (const faq of academyFaqs) assert(document.querySelector('#academy-faq').textContent.includes(faq.answer))
   }
   const course = courses.find(item => item.path === route)
@@ -239,7 +258,8 @@ for (const route of ['/products/mojym', '/products/mojym/how-to-use', '/team/noo
   }
   page.window.close()
 }
-assert.equal(imageEntries.length, caseStudies.length + projectWorkflows.length + caseStudies.reduce((total, study) => total + (study.showcase?.length || 0), 0) + mojym.screenshots.length)
+assert.equal(imageEntries.length, caseStudies.length + projectWorkflows.length + caseStudies.reduce((total, study) => total + (study.showcase?.length || 0), 0) + mojym.screenshots.length + 1)
+assert(imageEntries.some(entry => entry.textContent === `${company.url}${academyHeroImage}` && entry.parentElement.parentElement.firstElementChild.textContent === `${company.url}${academyPath}`))
 for (const entry of imageEntries) {
   assert.equal(new URL(entry.textContent).origin, company.url)
   await checkAsset(new URL(entry.textContent).pathname)

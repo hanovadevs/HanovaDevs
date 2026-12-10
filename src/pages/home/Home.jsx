@@ -1,6 +1,7 @@
 import { useRef } from 'react'
 import { Link } from 'react-router-dom'
 import SEO from '../../components/shared/SEO'
+import { academyLabel, academyPath } from '../../data/academy/identity.js'
 import ProgramSpotlight from '../../components/company/ProgramSpotlight'
 import BuildingFeature from '../../components/company/BuildingFeature'
 import TrustLegalSection from '../../components/company/TrustLegalSection'
@@ -195,8 +196,8 @@ export default function Home() {
       <ProgramSpotlight />
       <section className="home-hiwa" aria-labelledby="home-hiwa-title">
         <div className="container home-hiwa__inner">
-          <div><h2 id="home-hiwa-title">Hanova Industry &amp; Workforce Academy</h2><p>Explore upcoming AI, automation and industry training programs for professionals and company teams in Pakistan.</p></div>
-          <Link to="/training">Explore training programs <span aria-hidden="true">↗</span></Link>
+          <div><h2 id="home-hiwa-title">{academyLabel}</h2><p>Explore upcoming AI, automation and industry training programs for professionals and company teams in Pakistan.</p></div>
+          <Link to={academyPath}>Explore HIWA training programs <span aria-hidden="true">↗</span></Link>
         </div>
       </section>
       <section className="mission-statement section">

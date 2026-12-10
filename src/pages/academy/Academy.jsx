@@ -2,6 +2,7 @@ import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import SEO from '../../components/shared/SEO'
 import { academyDescription, academyFaqs, academyName, academyPath, academyTracks, courses, filterCourses } from '../../data/academy/index.js'
+import { academyHeroImage, academyLabel, academyShortName } from '../../data/academy/identity.js'
 import { academyCollection, academyCrumbs, academyImage, academyOrg } from './academySeo.js'
 import AcademyEnquiry from './AcademyEnquiry.jsx'
 import useInteractive from './useInteractive.js'
@@ -29,28 +30,35 @@ const partnerTypes = [
 ]
 
 function AcademyVisual() {
-  return <div className="hiwa-visual" aria-hidden="true">
-    <div className="hiwa-visual__folio">
-      <div className="hiwa-visual__head"><span>HIWA</span><span>FIELD GUIDE / 01</span></div>
-      <div className="hiwa-visual__title">From lesson<br />to workplace.</div>
-      <div className="hiwa-visual__sheet">
-        <div><span>01</span><strong>Map the work</strong><i>↗</i></div>
-        <div><span>02</span><strong>Build a prototype</strong><i>↗</i></div>
-        <div><span>03</span><strong>Test with evidence</strong><i>↗</i></div>
-      </div>
-      <div className="hiwa-visual__foot"><span>PAKISTAN · WORKFORCE DEVELOPMENT</span><span>✳</span></div>
-    </div>
-  </div>
+  return <figure className="hiwa-workshop">
+    <img src={academyHeroImage} srcSet={`/academy/hiwa-workshop-480.webp 480w, /academy/hiwa-workshop-800.webp 800w, ${academyHeroImage} 1120w`}
+      sizes="(max-width: 540px) calc(100vw - 32px), (max-width: 760px) 480px, (max-width: 1280px) 37vw, 430px"
+      width="1120" height="1400" alt="Illustration of a facilitator guiding two professionals through a laptop exercise in a training room" fetchPriority="high" />
+    <span className="hiwa-workshop__mark" aria-hidden="true">{academyShortName}</span>
+  </figure>
 }
 
 export function CourseCard({ course, heading: Heading = 'h3' }) {
-  return <li><article className="hiwa-card">
-    <div className="hiwa-card__top"><span>{course.focus}</span><span>{course.id}</span></div>
-    <Heading><Link to={course.path}>{course.title}</Link></Heading>
-    <p>{course.concept}</p>
-    <dl><div><dt>Who it’s for</dt><dd>{course.audience}</dd></div><div><dt>What you’ll build</dt><dd>{course.result}</dd></div></dl>
-    <div className="hiwa-card__foot"><span>{course.days} days · {course.hours} hours</span><span>Upcoming</span></div>
-    <Link className="hiwa-card__link" to={course.path} aria-label={`View ${course.title} curriculum`}>View curriculum <span aria-hidden="true">↗</span></Link>
+  return <li><article className={`hiwa-card hiwa-card--${course.track}`}>
+    <header className="hiwa-card__head">
+      <div className="hiwa-card__index"><span>{course.focus}</span><span>{course.id}</span></div>
+      <Heading>{course.title}</Heading>
+      <p className="hiwa-card__duration">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+        {course.days} days · {course.hours} hours
+      </p>
+    </header>
+    <div className="hiwa-card__body">
+      <p>{course.concept}</p>
+      <dl className="hiwa-card__details">
+        <div className="hiwa-card__outcome"><dt>What you’ll build</dt><dd>{course.result}</dd></div>
+        <div className="hiwa-card__audience"><dt>Who it’s for</dt><dd>{course.audience}</dd></div>
+      </dl>
+    </div>
+    <footer className="hiwa-card__foot">
+      <span className="hiwa-card__status">Upcoming</span>
+      <Link className="hiwa-card__link" to={course.path} aria-label={`View ${course.title} curriculum`}>View curriculum <span aria-hidden="true">↗</span></Link>
+    </footer>
   </article></li>
 }
 
@@ -91,7 +99,7 @@ export default function Academy() {
   useAcademyAnchor()
   const [kind, setKind] = useState('individual')
   return <div className="hiwa">
-    <SEO title="Professional & Corporate Training in Pakistan | HIWA" description={academyDescription} url={academyPath}
+    <SEO title={academyLabel} description={academyDescription} url={academyPath}
       image={academyImage} imageAlt="Hanova Industry & Workforce Academy: professional training in Pakistan"
       pageType="CollectionPage" mainEntity={{ '@id': academyCollection['@id'] }} schemaMarkup={[academyOrg, academyCollection]} breadcrumbs={academyCrumbs} faqList={academyFaqs} />
     <header className="hiwa-hero">
@@ -100,7 +108,7 @@ export default function Academy() {
           <p className="hiwa-kicker">A division of HanovaDevs · Pakistan</p>
           <h1>{academyName}</h1>
           <p className="hiwa-lede">Practical technology training for the work you already do.</p>
-          <p>Learn to use AI, automation and industry tools to improve real business processes. Pick a skills lab for yourself or plan training around your team’s needs.</p>
+          <p>{academyShortName} is HanovaDevs’ workforce training division in Pakistan. Explore hands-on labs in AI, automation and industry tools for individuals and teams.</p>
           <div className="hiwa-actions"><a className="btn btn-primary" href="#programs">Explore {courses.length} programs <span aria-hidden="true">↓</span></a><a className="hiwa-inline" href="#corporate">Training for teams <span aria-hidden="true">↗</span></a></div>
         </div>
         <AcademyVisual />

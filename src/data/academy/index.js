@@ -1,8 +1,8 @@
 import { courseSpecifications } from './curricula.js'
+import { academyPath, academyLabel } from './identity.js'
+export { academyPath, academyName } from './identity.js'
 
-export const academyPath = '/training'
-export const academyName = 'Hanova Industry & Workforce Academy'
-export const academyDescription = `Explore ${courseSpecifications.length} upcoming workplace training programs in Pakistan, from AI and business automation to industry-specific skills labs and corporate training.`
+export const academyDescription = `${academyLabel} by HanovaDevs offers ${courseSpecifications.length} upcoming professional and corporate training programs in Pakistan.`
 export const academyTracks = {
   professional: { title: 'Flagship professional programs', description: 'Core skills you can apply across teams and industries.' },
   industry: { title: 'Industry-specific programs', description: 'Practical simulations based on the way your sector works.' },

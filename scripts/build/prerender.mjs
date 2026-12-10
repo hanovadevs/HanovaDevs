@@ -7,10 +7,13 @@ import { company } from '../../src/data/company.js'
 import { caseStudies } from '../../src/data/caseStudies.js'
 import { projectWorkflows } from '../../src/data/projectWorkflows.js'
 import { mojym } from '../../src/data/mojym.js'
+import { academyHeroImage, academyPath } from '../../src/data/academy/identity.js'
 
 const template = await readFile('dist/index.html', 'utf8')
 const manifest = JSON.parse(await readFile('dist/.vite/manifest.json', 'utf8'))
 const pageSource = route => {
+  if (route === academyPath) return 'src/pages/academy/Academy.jsx'
+  if (route.startsWith(`${academyPath}/`)) return 'src/pages/academy/AcademyCourse.jsx'
   if (route === '/products/mojym') return 'src/pages/products/MojymDetail.jsx'
   if (route === '/products/mojym/how-to-use') return 'src/pages/products/MojymGuide.jsx'
   if (route === '/products/stepsy') return 'src/pages/products/StepsyDetail.jsx'
@@ -69,6 +72,7 @@ for (const route of publicRoutes) await createPage(route, route === '/' ? 'dist/
 await createPage('/404', 'dist/404.html')
 const portfolioImages = new Map([...caseStudies, ...projectWorkflows].map(item => [item.path, [item.image, ...(item.showcase || []).map(view => view.image)]]))
 portfolioImages.set(mojym.path, mojym.screenshots.map(shot => shot.src))
+portfolioImages.set(academyPath, [academyHeroImage])
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${publicRoutes.map(route => {
   const images = portfolioImages.get(route) || []
   return `  <url><loc>${company.url}${route}</loc><lastmod>${routeModifiedAt(route) || company.reviewedAt}</lastmod>${images.map(image => `<image:image><image:loc>${company.url}${image}</image:loc></image:image>`).join('')}</url>`

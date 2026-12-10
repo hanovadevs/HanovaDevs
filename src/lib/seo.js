@@ -1,5 +1,6 @@
 import { company } from '../data/company'
 import { leadershipTeam } from '../data/leadership'
+import { academyName, academyPath, academyShortName } from '../data/academy/identity.js'
 
 export function canonicalUrl(path = '/') {
   const pathname = new URL(path || '/', company.url).pathname.replace(/\/+$/, '') || '/'
@@ -15,6 +16,7 @@ export function organizationGraph() {
       logo: `${company.url}/agency-logo-720.webp`, email: company.email,
       founder: [{ '@id': `${company.founder.url}/#person` }, { '@id': `${company.coFounder.url}#person` }, { '@id': `${company.url}/team/noor-fatima#person` }], sameAs: Object.values(company.socials),
       contactPoint: { '@type': 'ContactPoint', contactType: 'customer enquiries', email: company.email, availableLanguage: 'English' },
+      department: { '@type': 'Organization', '@id': `${canonicalUrl(academyPath)}#academy`, name: academyName, alternateName: academyShortName, url: canonicalUrl(academyPath) },
       knowsAbout: ['Custom software development', 'Custom CRM systems', 'Web development', 'Ecommerce', 'AI automation', 'Technical SEO', 'Brand identity'],
     },
     ...leadershipTeam.map(member => ({ '@type': 'Person', '@id': member.entityId, name: member.name, url: `${company.url}${member.profile}`, ...(member.email ? { email: member.email } : {}), ...(member.illustration ? {} : { image: `${company.url}${member.image}` }), jobTitle: member.jobTitle, description: member.description, knowsAbout: member.knowsAbout, worksFor: { '@id': `${company.url}/#organization` }, mainEntityOfPage: { '@id': `${company.url}${member.profile}#webpage` }, ...(member.externalProfile ? { sameAs: [member.externalProfile] } : {}) })),
