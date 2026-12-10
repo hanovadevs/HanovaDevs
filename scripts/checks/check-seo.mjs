@@ -113,6 +113,11 @@ for (const route of publicRoutes) {
       assert.equal(card.querySelector('.hiwa-card__outcome dd').textContent, course.result)
       assert.equal(card.querySelector('.hiwa-card__audience dd').textContent, course.audience)
       assert.equal(card.querySelector('.hiwa-card__duration').textContent, `${course.days} days · ${course.hours} hours`)
+      const courseArt = card.querySelector('.hiwa-card__art')
+      assert.equal(courseArt.getAttribute('src'), `/academy/courses/${course.slug}.webp`)
+      assert.equal(courseArt.getAttribute('loading'), 'lazy')
+      assert.equal(courseArt.getAttribute('alt'), '', 'Decorative art does not repeat the course heading')
+      await checkAsset(courseArt.getAttribute('src'))
     }
     for (const faq of academyFaqs) assert(document.querySelector('#academy-faq').textContent.includes(faq.answer))
   }

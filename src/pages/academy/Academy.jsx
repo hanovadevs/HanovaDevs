@@ -41,12 +41,15 @@ function AcademyVisual() {
 export function CourseCard({ course, heading: Heading = 'h3' }) {
   return <li><article className={`hiwa-card hiwa-card--${course.track}`}>
     <header className="hiwa-card__head">
-      <div className="hiwa-card__index"><span>{course.focus}</span><span>{course.id}</span></div>
-      <Heading>{course.title}</Heading>
-      <p className="hiwa-card__duration">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" strokeLinecap="round" strokeLinejoin="round" /></svg>
-        {course.days} days · {course.hours} hours
-      </p>
+      <img className="hiwa-card__art" src={`/academy/courses/${course.slug}.webp`} width="480" height="480" alt="" loading="lazy" decoding="async" />
+      <div className="hiwa-card__heading">
+        <div className="hiwa-card__index"><span>{course.focus}</span><span>{course.id}</span></div>
+        <Heading>{course.title}</Heading>
+        <p className="hiwa-card__duration">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+          {course.days} days · {course.hours} hours
+        </p>
+      </div>
     </header>
     <div className="hiwa-card__body">
       <p>{course.concept}</p>

@@ -29,6 +29,15 @@ test('training catalogue filters, course content, keyboard controls and layout w
   const noOverflow = () => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)
   expect(await noOverflow()).toBe(true)
   await expect(page.locator('#programs article')).toHaveCount(16)
+  const covers = page.locator('#programs .hiwa-card__art')
+  await expect(covers).toHaveCount(16)
+  const assets = await covers.evaluateAll(async images => {
+    for (const image of images) image.loading = 'eager'
+    await Promise.all(images.map(image => image.decode()))
+    return images.map(image => ({ path: new URL(image.currentSrc).pathname, width: image.naturalWidth }))
+  })
+  expect(new Set(assets.map(asset => asset.path)).size).toBe(16)
+  expect(assets.every(asset => asset.width === 480)).toBe(true)
   const firstCard = page.locator('#programs article').first()
   await expect(firstCard.getByRole('heading', { name: 'AI at Work' })).toBeVisible()
   await expect(firstCard.getByText('Personal AI workflow and prompt library')).toBeVisible()
@@ -46,6 +55,7 @@ test('training catalogue filters, course content, keyboard controls and layout w
   await expect(page.locator('#programs article')).toHaveCount(1)
   await page.getByRole('link', { name: 'View Data & Business Intelligence curriculum' }).click()
   await expect(page).toHaveURL(/\/training\/data-business-intelligence$/)
+  await expect(page.locator('#related-programs .hiwa-card__art')).toHaveCount(3)
   expect(await noOverflow()).toBe(true)
   await page.getByRole('link', { name: 'Read full curriculum' }).click()
   await expect(page).toHaveURL(/#curriculum$/)

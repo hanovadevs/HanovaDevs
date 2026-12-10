@@ -55,10 +55,12 @@
 }
 .hiwa-card--industry { --hiwa-card-tint: #f2eadd; --hiwa-card-outcome: #f7f3eb; }
 .hiwa-card:where(:hover,:focus-within) { border-color: #79a99b; box-shadow: 0 8px 22px #173b3b12; }
-.hiwa-card__head { padding: var(--hiwa-card-pad); background: var(--hiwa-card-tint); }
-.hiwa-card__index { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .15rem .5rem; color: var(--hiwa-copy); font-size: .77rem; font-weight: 700; }
+.hiwa-card__head { position: relative; isolation: isolate; display: flex; align-items: center; min-height: 9rem; padding: var(--hiwa-card-pad); background: var(--hiwa-card-tint); }
+.hiwa-card__art { position: absolute; inset: 0 0 0 auto; width: 40%; height: 100%; object-fit: cover; mask-image: linear-gradient(to right, transparent, #000 25%); }
+.hiwa-card__heading { position: relative; width: 63%; }
+.hiwa-card__index { display: flex; align-items: baseline; flex-wrap: wrap; gap: .15rem .45rem; color: var(--hiwa-copy); font-size: .77rem; font-weight: 700; }
 .hiwa-card__index span:last-child { white-space: nowrap; font-variant-numeric: tabular-nums; }
-.hiwa-card :where(h3,h4) { font-size: clamp(1.35rem,2.2vw,1.9rem); margin: .65rem 0 .6rem; }
+.hiwa-card :where(h3,h4) { font-size: clamp(1.3rem,2.05vw,1.8rem); margin: .5rem 0 .5rem; overflow-wrap: anywhere; }
 .hiwa-card__duration { display: flex; align-items: center; gap: .4rem; font-size: .85rem; font-weight: 700; }
 .hiwa-card__duration svg { flex: none; }
 .hiwa-card__body { flex: 1; padding: var(--hiwa-card-pad); }
@@ -77,6 +79,9 @@
 .hiwa-card__link { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; color: var(--hiwa-accent); font-size: .9rem; font-weight: 750; }
 .hiwa-card__link:is(:hover,:focus-visible) { text-decoration: underline; text-underline-offset: .2em; }
 .hiwa-card__link > span { display: grid; place-items: center; width: 1.6rem; height: 1.6rem; flex: none; border-radius: 50%; background: #e3efe8; }
+@media (min-width: 1001px) {
+  .hiwa-card__head { min-height: 10.65rem; }
+}
 .hiwa-method { background: #e4eee7; }
 .hiwa-method__list { counter-reset: step; display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 1.25rem; padding: 0; list-style: none; margin: 0; }
 .hiwa-method__list li { counter-increment: step; border-top: 2px solid #8caf9e; padding-top: .75rem; }
