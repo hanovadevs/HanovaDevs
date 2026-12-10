@@ -17,8 +17,9 @@ test('program roster, mentors, anchors, FAQs, assets and sharing work across res
   for (const builder of studentBuilders) {
     const card = page.locator('.sbp-builder').filter({ has: page.getByRole('heading', { name: builder.name, exact: true }) })
     await expect(card.locator('.sbp-builder__id')).toHaveText(`Participant ID: ${builder.id}`)
-    if (builder.linkedin) await expect(card.getByRole('link')).toHaveAttribute('href', builder.linkedin)
-    else await expect(card.getByRole('link')).toHaveCount(0)
+    await expect(card.getByRole('link')).toHaveCount(Number(Boolean(builder.linkedin)) + Number(Boolean(builder.github)))
+    if (builder.linkedin) await expect(card.getByRole('link', { name: /on LinkedIn/ })).toHaveAttribute('href', builder.linkedin)
+    if (builder.github) await expect(card.getByRole('link', { name: /on GitHub/ })).toHaveAttribute('href', builder.github)
     const badge = await card.locator('.sbp-builder__id').boundingBox()
     const initials = await card.locator('.sbp-initials').boundingBox()
     expect(badge.x).toBeGreaterThanOrEqual(initials.x + initials.width)
@@ -54,7 +55,8 @@ test('program is discoverable from homepage, About, News, header and footer', as
   test.skip(test.info().project.name !== 'desktop', 'Shared discovery check')
   for (const path of ['/', '/about', '/news']) {
     await page.goto(path)
-    await expect(page.locator('.program-spotlight').getByRole('link')).toHaveAttribute('href', builderProgram.path)
+    if (path === '/') await expect(page.locator('main .program-spotlight')).toHaveCount(0)
+    else await expect(page.locator('.program-spotlight').getByRole('link')).toHaveAttribute('href', builderProgram.path)
     await page.getByRole('button', { name: 'More', exact: true }).click()
     await expect(page.locator('#more-menu').getByRole('link', { name: /Builders/ })).toHaveAttribute('href', builderProgram.path)
     await page.keyboard.press('Escape')

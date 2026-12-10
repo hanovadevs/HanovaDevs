@@ -5,6 +5,22 @@ test.beforeEach(async ({ context }) => {
   await context.addCookies([{ name: 'hanova_consent', value: encodeURIComponent(JSON.stringify({ version: 1, analytics: false })), url: 'http://127.0.0.1:5173' }])
 })
 
+test('home has a dedicated HIWA section and square buttons carry through to training', async ({ page }) => {
+  const square = async locator => expect(locator).toHaveCSS('border-top-left-radius', '0px')
+  await page.goto('/')
+  await expect(page.locator('main .program-spotlight')).toHaveCount(0)
+  const spotlight = page.locator('#workforce-academy')
+  await expect(spotlight.getByRole('heading', { name: /Hanova Industry & Workforce Academy/ })).toBeVisible()
+  await expect(spotlight.getByText('For company teams')).toBeVisible()
+  await expect(spotlight.getByRole('img')).toHaveAttribute('loading', 'lazy')
+  await square(page.getByRole('link', { name: 'Start a Project', exact: true }))
+  await square(spotlight.getByRole('link', { name: 'Explore HIWA programs' }))
+  await spotlight.getByRole('link', { name: 'Training for teams' }).click()
+  await expect(page).toHaveURL(/\/training#corporate$/)
+  await square(page.getByRole('link', { name: 'Discuss corporate training' }))
+  await square(page.getByRole('button', { name: 'Send academy enquiry' }))
+})
+
 test('training catalogue filters, course content, keyboard controls and layout work together', async ({ page }) => {
   const errors = []
   page.on('pageerror', error => errors.push(error.message))

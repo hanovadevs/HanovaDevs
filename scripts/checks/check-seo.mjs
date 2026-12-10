@@ -65,6 +65,11 @@ for (const route of publicRoutes) {
   if (route === '/') {
     assert(document.querySelector(`main a[href="${academyPath}"]`), 'Homepage links to the training academy')
     assert(document.querySelector('#home-hiwa-title').textContent.includes(academyLabel))
+    const academySpotlight = document.querySelector('#workforce-academy')
+    assert(academySpotlight.querySelector(`a[href="${academyPath}#corporate"]`), 'Homepage links to HIWA corporate training')
+    assert.equal(academySpotlight.querySelector('img').getAttribute('src'), academyHeroImage)
+    assert(!document.querySelector('main .program-spotlight'), 'Student Builder strip is not displayed on the homepage')
+    assert(document.querySelector('#services-teaser').compareDocumentPosition(academySpotlight) & document.defaultView.Node.DOCUMENT_POSITION_FOLLOWING, 'HIWA is a full section after services')
     assert.equal(organization.department.alternateName, academyShortName)
     assert.equal(organization.department['@id'], `${company.url}${academyPath}#academy`)
     assert.equal(document.querySelector('.hero__glass-img').getAttribute('src'), '/hero-ecosystem-1672.webp')

@@ -361,6 +361,11 @@ button {
 }
 
 /* --- Buttons --- */
+/* Keep interactive button corners square even when a lazy page has local button radii. */
+:where(button, [role="button"], input[type="button"], input[type="submit"], input[type="reset"], .btn, .calendar-add-btn, .calc-preview-btn, .navbar__link, .mobile-menu__link) {
+  border-radius: 0 !important;
+}
+
 .btn {
   display: inline-flex;
   align-items: center;
@@ -370,7 +375,7 @@ button {
   font-weight: 600;
   font-size: 1rem;
   padding: 0.875rem 2rem;
-  border-radius: var(--radius-pill);
+  border-radius: 0;
   transition: all var(--duration-normal) var(--ease-smooth);
   position: relative;
   overflow: hidden;

@@ -1,8 +1,7 @@
 import { useRef } from 'react'
 import { Link } from 'react-router-dom'
 import SEO from '../../components/shared/SEO'
-import { academyLabel, academyPath } from '../../data/academy/identity.js'
-import ProgramSpotlight from '../../components/company/ProgramSpotlight'
+import { academyHeroImage, academyLabel, academyPath } from '../../data/academy/identity.js'
 import BuildingFeature from '../../components/company/BuildingFeature'
 import TrustLegalSection from '../../components/company/TrustLegalSection'
 import ReviewSpotlight from '../../components/reviews/ReviewSpotlight'
@@ -193,13 +192,6 @@ export default function Home() {
       </section>
 
       {/* ===== MISSION STATEMENT ===== */}
-      <ProgramSpotlight />
-      <section className="home-hiwa" aria-labelledby="home-hiwa-title">
-        <div className="container home-hiwa__inner">
-          <div><h2 id="home-hiwa-title">{academyLabel}</h2><p>Explore upcoming AI, automation and industry training programs for professionals and company teams in Pakistan.</p></div>
-          <Link to={academyPath}>Explore HIWA training programs <span aria-hidden="true">↗</span></Link>
-        </div>
-      </section>
       <section className="mission-statement section">
         <div className="container">
           <div className="mission-statement__content reveal-up">
@@ -308,6 +300,31 @@ export default function Home() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="home-hiwa section" id="workforce-academy" aria-labelledby="home-hiwa-title">
+        <div className="container home-hiwa__inner">
+          <div className="home-hiwa__copy">
+            <p className="home-hiwa__kicker">Professional training in Pakistan</p>
+            <h2 id="home-hiwa-title">{academyLabel}</h2>
+            <p className="home-hiwa__intro">Learn to use AI, automation and industry tools in the work you already do. HIWA is HanovaDevs’ workforce development division for professionals and company teams.</p>
+            <dl className="home-hiwa__paths">
+              <div><dt>For working professionals</dt><dd>Explore practical programs in AI, automation, data, office tools and industry workflows.</dd></div>
+              <div><dt>For company teams</dt><dd>Discuss training built around a workflow your team wants to improve.</dd></div>
+            </dl>
+            <div className="home-hiwa__actions">
+              <Link className="btn btn-primary" to={academyPath}>Explore HIWA programs <span aria-hidden="true">↗</span></Link>
+              <Link className="btn btn-ghost" to={`${academyPath}#corporate`}>Training for teams</Link>
+            </div>
+          </div>
+          <figure className="home-hiwa__visual">
+            <img src={academyHeroImage} srcSet={`/academy/hiwa-workshop-480.webp 480w, /academy/hiwa-workshop-800.webp 800w, ${academyHeroImage} 1120w`}
+              sizes="(max-width: 760px) calc(100vw - 32px), (max-width: 1280px) 43vw, 490px"
+              alt="Illustration of a facilitator and two professionals working through a laptop exercise"
+              width="1120" height="1400" loading="lazy" decoding="async" />
+            <figcaption>Illustrative workshop scene</figcaption>
+          </figure>
         </div>
       </section>
 

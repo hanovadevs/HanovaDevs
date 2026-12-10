@@ -1714,8 +1714,21 @@
   .services-teaser__card--featured .services-teaser__features { display: flex; }
   .services-teaser__featured-label { position: static; align-self: flex-start; order: -1; }
 }
-.home-hiwa { background: #e7f0e9; padding-block: clamp(1.6rem,4vw,2.7rem); }
-.home-hiwa__inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem 2.5rem; }
-.home-hiwa h2 { color: #102a30; font: 600 clamp(1.35rem,3vw,2.2rem)/1.2 var(--font-hero); letter-spacing: -.025em; }
-.home-hiwa p { color: #3b5559; margin-top: .4rem; max-width: 60ch; }
-.home-hiwa a { color: #08685d; text-decoration: underline; text-underline-offset: .22em; min-height: 44px; display: inline-flex; align-items: center; gap: .4em; font-weight: 750; }
+.home-hiwa { background: #e7f0e9; padding-block: clamp(3.5rem,7vw,7rem); }
+.home-hiwa__inner { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,.9fr); align-items: center; gap: clamp(1.75rem,6vw,6rem); }
+.home-hiwa__kicker { color: #08685d; font-size: .8rem; font-weight: 750; letter-spacing: .09em; text-transform: uppercase; margin-bottom: .85rem; }
+.home-hiwa h2 { color: #102a30; font: 600 clamp(2rem,4.2vw,4.25rem)/1.06 var(--font-hero); letter-spacing: -.045em; text-wrap: balance; }
+.home-hiwa__intro,.home-hiwa__paths dd { color: #3b5559; line-height: 1.6; }
+.home-hiwa__intro { margin-block: .95rem 1.2rem; max-width: 59ch; }
+.home-hiwa__paths > div { padding-block: .7rem; border-top: 1px solid #adc8bd; }
+.home-hiwa__paths dt { color: #102a30; font-size: .94rem; font-weight: 750; }
+.home-hiwa__paths dd { margin-top: .2rem; }
+.home-hiwa__actions { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; margin-top: .95rem; }
+.home-hiwa__actions .btn { text-align: center; }
+.home-hiwa__visual { margin: 0; }
+.home-hiwa__visual img { width: 100%; display: block; height: auto; aspect-ratio: 10 / 11; object-fit: cover; object-position: center 57%; border-radius: 24% 0 16% 0 / 19% 0 15% 0; }
+.home-hiwa__visual figcaption { color: #3b5559; margin-top: .5rem; font-size: .78rem; }
+@media (max-width: 760px) {
+  .home-hiwa__inner { grid-template-columns: minmax(0,1fr); }
+  .home-hiwa__visual img { aspect-ratio: 5 / 4; object-position: center 48%; }
+}
