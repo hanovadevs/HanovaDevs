@@ -60,6 +60,10 @@ for (const route of publicRoutes) {
     assert.equal(schemas[0]['@graph'].find(node => node['@type'] === 'FAQPage').mainEntity.length, leadershipFaqs(member).length)
     for (const faq of leadershipFaqs(member)) assert(document.querySelector('main').textContent.includes(faq.answer), `${route}: visible FAQ answer`)
     assert.equal(schemas[0]['@graph'].filter(node => node['@id'] === member.entityId).length, 1)
+    if (member.externalProfile) {
+      assert([...document.querySelectorAll('main .leader-profile__external')].some(link => link.getAttribute('href') === member.externalProfile))
+      assert(schemas[0]['@graph'].find(node => node['@id'] === member.entityId)?.sameAs.includes(member.externalProfile))
+    }
     if (member.illustration) assert(!schemas[0]['@graph'].find(node => node['@id'] === member.entityId).image, 'Do not present fictional avatar as an actual likeness in Person schema')
   }
   assert(!JSON.stringify(schemas).match(/aggregateRating|ratingValue|streetAddress|"award"/), `${route}: evidence-safe schema`)

@@ -48,6 +48,13 @@ describe('Leadership profiles', () => {
     expect(screen.getByRole('link', { name: 'Visit Ali’s personal website' })).toHaveAttribute('href', 'https://ali.hanovadevs.com')
   })
 
+  it('links Noor’s portfolio in the hero and identifies it in her Person metadata', () => {
+    renderProfile('/team/noor-fatima')
+    const portfolio = 'https://noor.hanovadevs.com/'
+    expect(screen.getByRole('link', { name: 'View Noor’s portfolio' })).toHaveAttribute('href', portfolio)
+    expect(organizationGraph().find(node => node.name === 'Noor Fatima').sameAs).toContain(portfolio)
+  })
+
   it('returns the real 404 for an unknown team member', () => {
     renderProfile('/team/not-a-person')
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('doesn’t exist')

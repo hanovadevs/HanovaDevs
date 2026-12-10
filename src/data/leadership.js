@@ -21,6 +21,7 @@ export const leadershipTeam = [
     image: '/people/noor-fatima.webp', smallImage: '/people/noor-fatima-480.webp',
     alt: 'Noor Fatima, co-founder, CMO and Business Analyst at HanovaDevs', tone: 'sage', profile: '/team/noor-fatima',
     entityId: `${company.url}/team/noor-fatima#person`, email: 'noor@hanovadevs.com',
+    externalProfile: 'https://noor.hanovadevs.com/', externalProfileLabel: 'View Noor’s portfolio',
     description: 'Noor Fatima is a co-founder, Chief Marketing Officer and Business Analyst at HanovaDevs. Her role connects brand direction, marketing communication and business analysis with clear audience messaging and an understanding of business needs.',
     knowsAbout: ['Brand direction', 'Marketing communication', 'Audience messaging', 'Business analysis', 'Business requirements'],
   },

@@ -25,7 +25,7 @@ export default function TeamProfile({ memberId }) {
             <p>{member.intro}</p>
             <Link to="/contact" className="btn btn-primary">Discuss an idea with our team</Link>
             {member.email && <a className="leader-profile__external" href={`mailto:${member.email}`}>Email {member.name.split(' ')[0]}: {member.email}</a>}
-            {member.externalProfile && <a className="leader-profile__external" href={member.externalProfile} target="_blank" rel="noopener noreferrer">Visit {member.name.split(' ')[0]}’s personal website</a>}
+            {member.externalProfile && <a className="leader-profile__external" href={member.externalProfile} target="_blank" rel="noopener noreferrer">{member.externalProfileLabel ?? `Visit ${member.name.split(' ')[0]}’s personal website`}</a>}
           </div>
           <figure className="leader-profile__portrait">
             <img src={member.image} srcSet={`${member.smallImage} 480w, ${member.image} 800w`} sizes="(max-width: 760px) 90vw, 400px" width="800" height={member.imageHeight ?? 800} style={member.portraitPosition && { objectPosition: member.portraitPosition }} alt={member.alt} fetchPriority="high" />

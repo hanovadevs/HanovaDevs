@@ -17,10 +17,10 @@ export const publicRoutes = [
   ...academyRoutes,
 ]
 export const routeModifiedAt = route => {
-  if (route === '/' || academyRoutes.includes(route)) return '2026-12-10'
+  if (route === '/' || route === '/team/noor-fatima' || academyRoutes.includes(route)) return '2026-12-10'
   if (['/projects', '/team/faizan-ahmad'].includes(route)) return '2026-12-06'
   if (['/about', '/products'].includes(route)) return '2026-11-27'
-  if (route.startsWith('/products/mojym') || ['/products', '/about', '/team/noor-fatima'].includes(route)) return '2026-11-23'
+  if (route.startsWith('/products/mojym') || ['/products', '/about'].includes(route)) return '2026-11-23'
   if (route === '/news') return newsUpdatedAt
   if (route === '/reviews') return clientStoriesUpdatedAt
   if (route === '/services' || route.startsWith('/services/')) return servicesReviewedAt
