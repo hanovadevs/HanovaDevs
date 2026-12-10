@@ -1,0 +1,57 @@
+.home-showcase {
+  --showcase-ink: #102b33;
+  --showcase-text: #3e565e;
+  --showcase-accent: #09665e;
+  --showcase-line: #c8dcd4;
+  color: var(--showcase-ink);
+  padding-block: clamp(3.5rem, 7vw, 7rem);
+}
+.home-showcase--products { background: #eff4ef; }
+.home-showcase--tech { background: #fff; }
+.home-showcase__head { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, .65fr); align-items: end; gap: 1.25rem 4rem; margin-bottom: clamp(1.7rem, 4vw, 3.3rem); }
+.home-showcase__eyebrow { color: var(--showcase-accent); font-size: .8rem; font-weight: 750; letter-spacing: .09em; text-transform: uppercase; margin-bottom: .8rem; }
+.home-showcase h2 { color: var(--showcase-ink); font: 650 clamp(2.05rem, 4.2vw, 4.1rem)/1.06 var(--font-hero); letter-spacing: -.045em; text-wrap: balance; }
+.home-showcase__head > div:last-child > p,.home-tech-intro > p:not(.home-showcase__eyebrow) { color: var(--showcase-text); line-height: 1.65; max-width: 44ch; }
+.home-showcase__head .btn,.home-tech-intro .btn { margin-top: 1rem; text-align: center; white-space: normal; }
+.home-product-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(.85rem, 2vw, 1.5rem); }
+.home-product {
+  --product-wash: #dceae5;
+  display: flex; flex-direction: column; min-width: 0; background: #fff; border: 1px solid var(--showcase-line);
+  border-radius: 22px 22px 22px 6px; overflow: clip;
+}
+.home-product--stepsy { --product-wash: #e5ead9; }
+.home-product--omnai { --product-wash: #e6e8f2; }
+.home-product--eunoia { --product-wash: #eae4ef; }
+.home-product__visual {
+  display: grid; place-items: center; aspect-ratio: 2 / 1; padding: clamp(.8rem, 2vw, 1.6rem);
+  background: var(--product-wash); overflow: hidden;
+}
+.home-product__visual img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: contain; filter: drop-shadow(0 8px 14px #10263026); }
+.home-product__body { display: flex; flex: 1; flex-direction: column; padding: clamp(1rem, 2.4vw, 1.85rem); }
+.home-product__type { color: var(--showcase-accent); font-size: .83rem; font-weight: 750; }
+.home-product h3 { color: var(--showcase-ink); font: 650 clamp(1.5rem, 2.8vw, 2.25rem)/1.15 var(--font-hero); letter-spacing: -.035em; margin: .3rem 0 .55rem; }
+.home-product__description { color: var(--showcase-text); line-height: 1.6; padding-bottom: 1rem; max-width: 61ch; }
+.home-product__footer { display: flex; flex-wrap: wrap; align-items: center; gap: .1rem 1rem; border-top: 1px solid var(--showcase-line); padding-top: .25rem; margin-top: auto; }
+.home-product__footer > span { color: var(--showcase-text); font-size: .82rem; margin-right: auto; }
+.home-showcase__link { display: inline-flex; align-items: center; gap: .4em; color: var(--showcase-accent); min-height: 44px; font-size: .9rem; font-weight: 750; }
+.home-showcase__link:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: .2em; }
+.home-product__store { font-weight: 600; text-decoration: underline; text-underline-offset: .2em; }
+.home-tech-layout { display: grid; grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr); align-items: start; gap: clamp(1.5rem, 6vw, 5.5rem); }
+.home-tech-intro > p:not(.home-showcase__eyebrow) { margin-top: 1rem; }
+.home-tech-directory { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; border-block: 1px solid var(--showcase-line); }
+.home-tech-directory > li { padding: clamp(.9rem, 2.2vw, 1.65rem); min-width: 0; }
+.home-tech-directory > li:nth-child(odd) { border-right: 1px solid var(--showcase-line); }
+.home-tech-directory > li:nth-child(n+3) { border-top: 1px solid var(--showcase-line); }
+.home-tech-directory > li > p:first-child { color: var(--showcase-accent); font-size: .8rem; font-weight: 750; }
+.home-tech-directory h3 { color: var(--showcase-ink); font: 650 clamp(1.15rem, 1.8vw, 1.5rem)/1.2 var(--font-hero); margin: .4rem 0; }
+.home-tech-directory > li > p:last-child { color: var(--showcase-text); font-size: .92rem; line-height: 1.6; }
+@media (max-width: 900px) {
+  .home-showcase__head,.home-tech-layout { grid-template-columns: minmax(0,1fr); }
+  .home-showcase__head h2,.home-tech-intro h2 { text-wrap: wrap; }
+}
+@media (max-width: 620px) {
+  .home-product-grid,.home-tech-directory { grid-template-columns: minmax(0,1fr); }
+  .home-tech-directory > li:nth-child(odd) { border-right: none; }
+  .home-tech-directory > li + li { border-top: 1px solid var(--showcase-line); }
+  .home-product__visual { aspect-ratio: 16 / 9; }
+}

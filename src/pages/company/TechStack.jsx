@@ -1,18 +1,11 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import SEO from '../../components/shared/SEO'
+import { engineeringAreas } from '../../data/engineeringAreas.js'
 import '../../styles/CompanyPages.css'
-const tools = [
-  { category: 'Web interfaces', name: 'React, Next.js and Vite', description: 'Interface and rendering tools selected according to the page, content and application requirements.' },
-  { category: 'Applications', name: 'Node.js and Python', description: 'Application logic, APIs and integrations for agreed business workflows.' },
-  { category: 'Data', name: 'PostgreSQL', description: 'Relational data modelling with project-specific access and security controls.' },
-  { category: 'Ecommerce', name: 'Shopify and Liquid', description: 'Storefront development and integrations within the capabilities of the selected Shopify plan.' },
-  { category: 'AI workflows', name: 'Model APIs and automation tools', description: 'Scoped integrations over approved information, with evaluation and human-review boundaries.' },
-  { category: 'Quality and delivery', name: 'Testing, accessibility and deployment', description: 'Tools such as Playwright and Lighthouse support testing; a tool alone is not proof of conformance or a guaranteed score.' },
-]
 export default function TechStack() {
   const [query, setQuery] = useState('')
-  const visible = tools.filter(tool => `${tool.category} ${tool.name} ${tool.description}`.toLowerCase().includes(query.toLowerCase()))
+  const visible = engineeringAreas.filter(tool => `${tool.category} ${tool.name} ${tool.description}`.toLowerCase().includes(query.toLowerCase()))
   return <div className="company-page">
     <SEO title="Technology & Engineering Approach" description="How HanovaDevs selects tools for web interfaces, custom software, ecommerce, data and AI workflows. Technology follows the requirements." url="/stack" />
     <header className="company-intro container"><span className="section-label">Technology</span><h1>The right tools.<br />For the right problem.</h1><p>We select technology around the users, workflow, security needs and maintenance plan. This is an overview of our approach, not an audited certification or proficiency ranking.</p></header>

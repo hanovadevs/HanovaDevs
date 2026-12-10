@@ -16,6 +16,7 @@ import { clientStories, clientStoriesUpdatedAt } from '../../src/data/clientStor
 import { academyFaqs, academyName, academyPath, courses } from '../../src/data/academy/index.js'
 import { academyHeroImage, academyLabel, academyShortName } from '../../src/data/academy/identity.js'
 import { deliveryStandard } from '../../src/data/academy/curricula.js'
+import { engineeringAreas } from '../../src/data/engineeringAreas.js'
 
 const config = JSON.parse(await readFile('vercel.json', 'utf8'))
 const checkedAssets = new Set()
@@ -63,6 +64,17 @@ for (const route of publicRoutes) {
   }
   assert(!JSON.stringify(schemas).match(/aggregateRating|ratingValue|streetAddress|"award"/), `${route}: evidence-safe schema`)
   if (route === '/') {
+    const products = [...document.querySelectorAll('#products-teaser article')]
+    assert.equal(products.length, 4, 'The homepage showcases all four in-house products')
+    for (const [index, id] of ['mojym', 'stepsy', 'omnai', 'eunoia'].entries()) {
+      assert(products[index].querySelector(`a[href="/products/${id}"]`), `Homepage links directly to ${id}`)
+      const image = products[index].querySelector('img')
+      assert(image.alt && image.getAttribute('loading') === 'lazy', `${id}: described, lazy-loaded product preview`)
+      await checkAsset(image.getAttribute('src'))
+    }
+    assert(document.querySelector(`#products-teaser a[href="${company.products.eunoia.storeUrl}"]`))
+    assert.deepEqual([...document.querySelectorAll('#home-technology li h3')].map(node => node.textContent), engineeringAreas.map(area => area.name))
+    assert(document.querySelector('#home-technology a[href="/stack"]'))
     assert(document.querySelector(`main a[href="${academyPath}"]`), 'Homepage links to the training academy')
     assert(document.querySelector('#home-hiwa-title').textContent.includes(academyLabel))
     const academySpotlight = document.querySelector('#workforce-academy')

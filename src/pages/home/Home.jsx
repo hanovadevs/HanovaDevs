@@ -11,6 +11,7 @@ import { caseStudies } from '../../data/caseStudies'
 import { homeAnswers } from '../../data/homeAnswers'
 import { researchArticles } from '../../data/research'
 import './Home.css'
+import { HomeProducts, HomeTechnology } from './HomeShowcases.jsx'
 
 /* ─── DATA ─── */
 const serviceCards = [
@@ -413,76 +414,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ===== PRODUCTS TEASER ===== */}
-      <section className="products-teaser section bg-off-white" id="products-teaser">
-        <div className="container">
-          <div className="products-teaser__inner">
-            <div className="products-teaser__text reveal-left">
-              <span className="section-label">Our Products</span>
-              <h2>We don't just build for clients. <span className="gradient-text">We build for the world.</span></h2>
-              <p>Beyond agency work, we're creating our own tools — products we wish existed, designed to push the boundaries of what's possible.</p>
-            </div>
-            <div className="products-teaser__cards">
-              <div className="products-teaser__card card card-glass">
-                <div className="products-teaser__badge products-teaser__badge--dev">Gym management CRM</div>
-                <h3>Mojym</h3>
-                <p>Members, fees, attendance and coaching, connected in one workspace for gym owners and their teams.</p>
-                <Link to="/products/mojym" className="btn btn-primary" style={{ marginTop: 'auto' }}>Discover Mojym</Link>
-              </div>
-              <div className="products-teaser__card card card-glass">
-                <div className="products-teaser__badge products-teaser__badge--dev">Mobile product preview</div>
-                <h3>Stepsy</h3>
-                <p>A HanovaDevs mobile app project connecting everyday walking with planned points, partner discounts and rewards.</p>
-                <Link to="/products/stepsy" className="btn btn-primary" style={{ marginTop: 'auto' }}>Explore the Stepsy story</Link>
-              </div>
-              <div className="products-teaser__card card card-glass reveal-right reveal-delay-1">
-                <div className="products-teaser__badge products-teaser__badge--dev">
-                  <span className="products-teaser__pulse" /> Launching soon
-                </div>
-                <h3>Omnai Browser</h3>
-                <p>An AI-focused desktop browser, preparing for launch. Explore the development preview and product direction.</p>
-                <Link to="/products" className="btn btn-ghost" style={{ marginTop: 'auto' }}>Learn More</Link>
-              </div>
-              <div className="products-teaser__card card card-glass reveal-right reveal-delay-2">
-                <div className="products-teaser__badge products-teaser__badge--launch">
-                  <span className="products-teaser__pulse products-teaser__pulse--green" /> Available on Microsoft Store
-                </div>
-                <h3>Eunoia</h3>
-                <p>A desktop workspace for planning, notes, journaling and focused work. Now available on Microsoft Store.</p>
-                <a href={company.products.eunoia.storeUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary" style={{ marginTop: 'auto' }}>Get Eunoia ↗</a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* The primary process section above is the single source of process guidance. */}
-      
-
-      {/* ===== TECH STACK SECTION ===== */}
-      <section className="home-tech section bg-white">
-        <div className="container">
-          <div className="home-tech__inner">
-            <div className="home-tech__text reveal-left">
-              <span className="section-label">Tech Stack</span>
-              <h2>Powered by the <br /><span className="gradient-text">Best in Class</span></h2>
-              <p>We use the most robust and modern technologies to build software that is future-proof.</p>
-              <div className="home-tech__list">
-                {['Next.js', 'React', 'Node.js', 'PostgreSQL', 'AWS', 'TensorFlow', 'Electron', 'TypeScript'].map((tech, i) => (
-                  <span key={i} className="tech-tag">{tech}</span>
-                ))}
-              </div>
-            </div>
-            <div className="home-tech__visual reveal-right">
-              <div className="tech-grid">
-                {[1, 2, 3, 4, 5, 6, 7, 8, 9].map(i => (
-                  <div key={i} className="tech-grid__item" />
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <HomeProducts />
+      <HomeTechnology />
 
       {/* ===== RECENT INSIGHTS SECTION ===== */}
       <section className="home-insights section bg-off-white">
