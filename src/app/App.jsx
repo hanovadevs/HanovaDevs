@@ -23,6 +23,7 @@ const Contact = lazy(() => import('../pages/contact/Contact'))
 const ServiceDetail = lazy(() => import('../pages/services/ServiceDetail'))
 const OmnaiDetail = lazy(() => import('../pages/products/OmnaiDetail'))
 const EunoiaDetail = lazy(() => import('../pages/products/EunoiaDetail'))
+const DeskCapsuleDetail = lazy(() => import('../pages/products/DeskCapsuleDetail'))
 const MojymDetail = lazy(() => import('../pages/products/MojymDetail'))
 const MojymGuide = lazy(() => import('../pages/products/MojymGuide'))
 const StepsyDetail = lazy(() => import('../pages/products/StepsyDetail'))
@@ -109,6 +110,7 @@ function App({ initialHome = null }) {
           <Route path="/products" element={<Products />} />
           <Route path="/products/omnai" element={<OmnaiDetail />} />
           <Route path="/products/eunoia" element={<EunoiaDetail />} />
+          <Route path="/products/deskcapsule" element={<DeskCapsuleDetail />} />
           <Route path="/products/mojym" element={<MojymDetail />} /><Route path="/products/mojym/how-to-use" element={<MojymGuide />} />
           <Route path="/products/stepsy" element={<StepsyDetail />} />
           <Route path="/products/eunoia/privacy" element={<EunoiaPrivacyPolicy />} />

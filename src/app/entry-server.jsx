@@ -19,6 +19,7 @@ import ProjectWorkflow from '../pages/projects/ProjectWorkflow'
 import Reviews from '../pages/reviews/Reviews'
 import Products from '../pages/products/Products'
 import EunoiaDetail from '../pages/products/EunoiaDetail'
+import DeskCapsuleDetail from '../pages/products/DeskCapsuleDetail'
 import MojymDetail from '../pages/products/MojymDetail'
 import MojymGuide from '../pages/products/MojymGuide'
 import StepsyDetail from '../pages/products/StepsyDetail'
@@ -48,6 +49,7 @@ export function render(url) {
       <Route path="/team/:id" element={<TeamProfile />} />
       <Route path="/projects" element={<Projects />} /><Route path="/projects/:id" element={<CaseStudy />} /><Route path="/projects/:id/:moduleId" element={<ProjectWorkflow />} /><Route path="/reviews" element={<Reviews />} />
       <Route path="/products" element={<Products />} /><Route path="/products/eunoia" element={<EunoiaDetail />} />
+      <Route path="/products/deskcapsule" element={<DeskCapsuleDetail />} />
       <Route path="/products/omnai" element={<OmnaiDetail />} /><Route path="/products/eunoia/privacy" element={<EunoiaPrivacyPolicy />} />
       <Route path="/products/mojym" element={<MojymDetail />} /><Route path="/products/mojym/how-to-use" element={<MojymGuide />} />
       <Route path="/products/stepsy" element={<StepsyDetail />} />

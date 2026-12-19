@@ -10,6 +10,7 @@ import { services } from '../../src/data/services.js'
 import { caseStudies } from '../../src/data/caseStudies.js'
 import { projectWorkflows } from '../../src/data/projectWorkflows.js'
 import { mojym } from '../../src/data/mojym.js'
+import { deskCapsule, deskCapsuleFaq } from '../../src/data/deskcapsule.js'
 import { homeAnswers } from '../../src/data/homeAnswers.js'
 import { newsArticles, newsUpdatedAt } from '../../src/data/news.js'
 import { clientStories, clientStoriesUpdatedAt } from '../../src/data/clientStories.js'
@@ -289,7 +290,26 @@ for (const route of ['/products/mojym', '/products/mojym/how-to-use', '/team/noo
   }
   page.window.close()
 }
-assert.equal(imageEntries.length, caseStudies.length + projectWorkflows.length + caseStudies.reduce((total, study) => total + (study.showcase?.length || 0), 0) + mojym.screenshots.length + 1)
+const deskCapsulePage = new JSDOM(await readFile(`dist${deskCapsule.path}/index.html`, 'utf8'))
+const deskCapsuleDoc = deskCapsulePage.window.document
+const deskCapsuleGraph = JSON.parse(deskCapsuleDoc.querySelector('script[type="application/ld+json"]').textContent)['@graph']
+const app = deskCapsuleGraph.find(node => node['@type'] === 'SoftwareApplication' && node.name === deskCapsule.name)
+assert.equal(app.operatingSystem, deskCapsule.os)
+assert.equal(app.installUrl, deskCapsule.downloadUrl)
+assert.equal(deskCapsuleGraph.find(node => node['@type'] === 'WebPage').mainEntity['@id'], app['@id'])
+assert.equal(deskCapsuleDoc.querySelector('#download a').href, deskCapsule.downloadUrl)
+assert.match(deskCapsuleDoc.querySelector('#download').textContent, /unsigned/)
+assert.deepEqual([...deskCapsuleDoc.querySelectorAll('.dc-faq details')].map(detail => ({
+  question: detail.querySelector('summary').textContent, answer: detail.querySelector('p').textContent,
+})), deskCapsuleFaq)
+const deskCapsuleScreens = Object.values(deskCapsule.screenshots).map(shot => `${company.url}${shot.src}`)
+assert.deepEqual(app.screenshot, deskCapsuleScreens)
+assert.deepEqual(imageEntries.filter(entry => entry.parentElement.parentElement.firstElementChild.textContent === `${company.url}${deskCapsule.path}`).map(entry => entry.textContent), deskCapsuleScreens)
+deskCapsulePage.window.close()
+const productsPage = new JSDOM(await readFile('dist/products/index.html', 'utf8'))
+assert(productsPage.window.document.querySelector(`#deskcapsule a[href="${deskCapsule.path}"]`), 'DeskCapsule is linked from the product catalog without JavaScript')
+productsPage.window.close()
+assert.equal(imageEntries.length, caseStudies.length + projectWorkflows.length + caseStudies.reduce((total, study) => total + (study.showcase?.length || 0), 0) + mojym.screenshots.length + deskCapsuleScreens.length + 1)
 assert(imageEntries.some(entry => entry.textContent === `${company.url}${academyHeroImage}` && entry.parentElement.parentElement.firstElementChild.textContent === `${company.url}${academyPath}`))
 for (const entry of imageEntries) {
   assert.equal(new URL(entry.textContent).origin, company.url)

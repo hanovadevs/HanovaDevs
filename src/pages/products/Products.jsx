@@ -2,6 +2,8 @@ import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import SEO from '../../components/shared/SEO'
 import { collectionGraph } from '../../lib/seo'
+import { deskCapsule } from '../../data/deskcapsule'
+import DeskCapsuleListing from './DeskCapsuleListing'
 import './Products.css'
 import './Mojym.css'
 import '../../styles/PageHeroes.css'
@@ -15,11 +17,12 @@ export default function Products() {
     <div className="cinematic-products">
       <SEO
         title="Products — HanovaDevs"
-        description="Explore HanovaDevs products: Eunoia on Microsoft Store, Omnai Browser launching soon, Stepsy, our walking and rewards project, and Mojym gym management CRM."
+        description="Explore HanovaDevs products: DeskCapsule for Windows, Mojym gym management, Eunoia Desktop, Omnai Browser and Stepsy."
         url="/products"
         pageType="CollectionPage"
-        modifiedAt="2026-11-27"
+        modifiedAt={deskCapsule.modifiedAt}
         schemaMarkup={collectionGraph('/products', 'Products developed by HanovaDevs', [
+          { name: 'DeskCapsule for Windows', path: deskCapsule.path },
           { name: 'Mojym Gym Management Software', path: '/products/mojym' },
           { name: 'Eunoia', path: '/products/eunoia' },
           { name: 'Omnai Browser', path: '/products/omnai' },
@@ -38,9 +41,10 @@ export default function Products() {
           <div className="cp-hero__content page-hero-light__content reveal">
             <span className="page-hero-light__eyebrow">In-house innovation</span>
             <h1>Proprietary Products, <br /><span className="cp-gradient">Powered by HanovaDevs.</span></h1>
-            <p>From desktop workspaces to everyday movement: explore Eunoia, Omnai Browser, Stepsy and Mojym, our in-house products and projects built by HanovaDevs.</p>
+            <p>From Windows workspaces to gym operations: explore DeskCapsule, Mojym, Eunoia, Omnai Browser and Stepsy, all built by HanovaDevs.</p>
             <div className="page-hero-light__actions">
-              <Link to="/products/eunoia" className="btn btn-primary">Discover Eunoia</Link>
+              <Link to={deskCapsule.path} className="btn btn-primary">Discover DeskCapsule</Link>
+              <Link to="/products/eunoia" className="page-hero-light__link">Discover Eunoia</Link>
               <Link to="/products/omnai" className="page-hero-light__link">Explore Omnai</Link>
               <Link to="/products/stepsy" className="page-hero-light__link">Meet Stepsy</Link>
               <Link to="/products/mojym" className="page-hero-light__link">Explore Mojym Gym CRM</Link>
@@ -48,6 +52,8 @@ export default function Products() {
           </div>
         </div>
       </section>
+
+      <DeskCapsuleListing />
 
       <section className="mj-listing" id="mojym"><div className="container mj-listing__layout"><div><img src="/products/mojym/mojym-wordmark.svg" width="210" height="70" alt="Mojym" /><p className="section-label">Gym management CRM · By HanovaDevs</p><h2>Gym operations,<br />thoughtfully organized.</h2><p>Members, memberships, fees, attendance and coaching in one connected workspace. See the daily overview and keep the underlying records close at hand.</p><div className="mj-actions"><Link className="btn btn-primary" to="/products/mojym">Discover Mojym</Link><Link to="/products/mojym/how-to-use">How to use Mojym →</Link></div><p>Request a guided walkthrough. Application sign-in requires provisioned access.</p></div><Link className="mj-listing__screen" to="/products/mojym" aria-label="Explore Mojym gym management software"><img src="/products/mojym/dashboard.webp" width="1440" height="750" alt="Mojym gym operations dashboard" loading="lazy" /></Link></div></section>
       {/* ===== OMNAI BROWSER ===== */}

@@ -45,6 +45,7 @@ These additional project screenshots were supplied and reviewed on October 30, 2
 - [Estimator](https://www.hanovadevs.com/calculator): Illustrative planning estimates, not binding quotations.
 
 ## Products
+- [DeskCapsule](https://www.hanovadevs.com/products/deskcapsule): Windows 11 x64 workspace manager by HanovaDevs. Save selected apps, files, links and window layouts as a reusable capsule. Review what will open before restoring, or share an inspectable package with optional files. Preview installer and Windows setup steps are on the product page. Does not recover unsaved work or browser sessions.
 - [Eunoia](https://www.hanovadevs.com/products/eunoia): Desktop personal workspace; available on Microsoft Store.
 - [Eunoia official store listing](https://apps.microsoft.com/detail/9PJ36VD01Z4X): Current release, requirements and store availability.
 - [Omnai Browser](https://www.hanovadevs.com/products/omnai): AI-focused desktop browser, launching soon. Public release date not announced.

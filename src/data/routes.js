@@ -7,20 +7,22 @@ import { newsUpdatedAt } from './news.js'
 import { clientStoriesUpdatedAt } from './clientStories.js'
 import { servicesReviewedAt } from './serviceExperiences.js'
 import { academyRoutes } from './academy/index.js'
+import { deskCapsule } from './deskcapsule.js'
 
 export const serviceIds = services.map(service => service.id)
 export const publicRoutes = [
   '/', '/services', '/about', '/student-builder-program', ...leadershipTeam.map(member => member.profile), '/projects', '/reviews', '/products', '/products/eunoia', '/products/omnai', '/products/stepsy', '/products/mojym', '/products/mojym/how-to-use',
-  '/products/eunoia/privacy', '/contact', '/calculator', '/journal', '/research', '/news', '/stack', ...caseStudies.map(study => study.path), ...projectWorkflows.map(workflow => workflow.path),
+  deskCapsule.path, '/products/eunoia/privacy', '/contact', '/calculator', '/journal', '/research', '/news', '/stack', ...caseStudies.map(study => study.path), ...projectWorkflows.map(workflow => workflow.path),
   '/privacy-policy', '/terms-of-service', ...serviceIds.map(id => `/services/${id}`),
   ...journalPosts.map(post => `/journal/${post.slug}`),
   ...academyRoutes,
 ]
 export const routeModifiedAt = route => {
+  if (route === '/products' || route === deskCapsule.path) return deskCapsule.modifiedAt
   if (route === '/' || route === '/team/noor-fatima' || academyRoutes.includes(route)) return '2026-12-10'
   if (['/projects', '/team/faizan-ahmad'].includes(route)) return '2026-12-06'
-  if (['/about', '/products'].includes(route)) return '2026-11-27'
-  if (route.startsWith('/products/mojym') || ['/products', '/about'].includes(route)) return '2026-11-23'
+  if (route === '/about') return '2026-11-27'
+  if (route.startsWith('/products/mojym')) return '2026-11-23'
   if (route === '/news') return newsUpdatedAt
   if (route === '/reviews') return clientStoriesUpdatedAt
   if (route === '/services' || route.startsWith('/services/')) return servicesReviewedAt
