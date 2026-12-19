@@ -6,28 +6,26 @@ test('DeskCapsule can be found, understood, and downloaded from the product cata
   await page.getByRole('button', { name: 'Essential only', exact: true }).click()
   await page.getByRole('link', { name: 'Explore DeskCapsule', exact: true }).click()
   await expect(page).toHaveURL(deskCapsule.path)
-  const heading = page.getByRole('heading', { name: 'DeskCapsule.', level: 1, exact: true })
-  await expect(heading).toBeVisible()
-  await expect.poll(() => heading.evaluate(node => {
-    const range = document.createRange()
-    range.selectNodeContents(node)
-    return new Set([...range.getClientRects()].map(rect => rect.top)).size
-  })).toBe(1)
-  const back = page.getByRole('link', { name: 'All HanovaDevs products' })
-  await expect(back).toBeInViewport()
-  await back.click({ trial: true })
+  await expect(page.getByRole('heading', { name: /Leave work.*Return to it/, level: 1 })).toBeVisible()
+  await expect(page.getByRole('navigation', { name: 'DeskCapsule sections' })).toBeInViewport()
 
-  for (const shot of Object.values(deskCapsule.screenshots)) {
-    const image = page.getByRole('img', { name: shot.alt })
-    await image.scrollIntoViewIfNeeded()
-    await expect.poll(() => image.evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true)
-  }
+  await page.getByRole('link', { name: 'See how it works', exact: true }).click()
+  const capture = page.getByRole('tab', { name: /Capture/ })
+  await expect(capture).toHaveAttribute('aria-selected', 'true')
+  await capture.focus()
+  await page.keyboard.press('ArrowRight')
+  await expect(page.getByRole('tab', { name: /Arrange/ })).toHaveAttribute('aria-selected', 'true')
+  await expect(page.getByRole('tabpanel').getByRole('img')).toHaveAttribute('src', deskCapsule.screenshots.library.src)
+  await page.keyboard.press('End')
+  await expect(page.getByRole('tab', { name: /Review/ })).toHaveAttribute('aria-selected', 'true')
+  await expect(page.getByRole('tabpanel').getByRole('img')).toHaveAttribute('src', '/products/deskcapsule/details.webp')
+  await expect(page.getByRole('tabpanel')).toContainText('destination display')
 
   await page.getByRole('link', { name: 'Download for Windows', exact: true }).click()
   await expect(page).toHaveURL(/#download$/)
-  const download = page.getByRole('link', { name: 'Download on Google Drive' })
+  const download = page.getByRole('link', { name: 'Download Windows installer' })
   await expect(download).toHaveAttribute('href', deskCapsule.downloadUrl)
-  await expect(download).toBeInViewport()
+  await expect(page.getByRole('navigation', { name: 'DeskCapsule sections' }).getByRole('link', { name: 'Download', exact: true })).toHaveAttribute('aria-current', 'location')
 
   const question = page.getByText('Does DeskCapsule recover unsaved work or browser tabs?', { exact: true })
   await question.focus()
