@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import SEO from '../../components/shared/SEO'
 import { builderProgram, studentBuilders, programJourney, programBenefits, programAppreciation, programFaqs } from '../../data/studentBuilderProgram'
 import { leadershipTeam } from '../../data/leadership'
-import { studentBuilderSchema } from '../../lib/studentBuilderSchema'
+import { studentBuilderCertificateImageSchema, studentBuilderSchema } from '../../lib/studentBuilderSchema'
 import './StudentBuilderProgram.css'
 
 const sections = [['overview', 'Overview'], ['journey', 'Journey'], ['benefits', 'Benefits'], ['certificates', 'Certificates'], ['builders', 'Builders'], ['mentors', 'Mentors'], ['appreciation', 'Appreciation'], ['program-faq', 'FAQs']]
@@ -43,7 +43,7 @@ export default function StudentBuilderProgram() {
   }, [])
   return (
     <div className="sbp-page">
-      <SEO title="Student Builder Program" description={builderProgram.description} url={builderProgram.path} modifiedAt={builderProgram.reviewedAt} image="/program/student-builder-social-2026-complete.png" imageAlt="HanovaDevs Student Builder Program — 2026 cohort completed" mainEntity={{ '@id': `${builderProgram.url}#program` }} schemaMarkup={studentBuilderSchema()} faqList={programFaqs} breadcrumbs={[{ name: 'Home', item: '/' }, { name: builderProgram.name, item: builderProgram.path }]} />
+      <SEO title="Student Builder Program" description={builderProgram.description} url={builderProgram.path} modifiedAt={builderProgram.reviewedAt} image="/program/student-builder-social-2026-complete.png" imageAlt="HanovaDevs Student Builder Program — 2026 cohort completed" mainEntity={{ '@id': `${builderProgram.url}#program` }} schemaMarkup={[studentBuilderSchema(), studentBuilderCertificateImageSchema()]} faqList={programFaqs} breadcrumbs={[{ name: 'Home', item: '/' }, { name: builderProgram.name, item: builderProgram.path }]} />
       <section className="sbp-section sbp-hero" aria-labelledby="program-title">
         <div className="container sbp-editorial">
           <div className="sbp-hero__copy">
@@ -81,7 +81,7 @@ export default function StudentBuilderProgram() {
           <p>To verify an issued certificate, enter the credential ID printed on it in the Hanova Credentials portal.</p>
           <div className="sbp-actions"><a href={builderProgram.verificationUrl} className="btn btn-primary">Verify a certificate</a><a href={builderProgram.certificateExample} className="sbp-link">View certificate example</a></div>
         </div>
-        <figure className="sbp-certificate"><img src={builderProgram.certificateExample} width="903" height="591" alt="Student Builder Program certificate of completion with placeholder recipient name and credential ID" loading="lazy" decoding="async" /><figcaption>Sample certificate, not an issued credential.</figcaption></figure>
+        <figure className="sbp-certificate"><img src={builderProgram.certificateExample} width="903" height="591" alt="HanovaDevs Student Builder Program 2026 certificate of completion with placeholder recipient name and credential ID" loading="lazy" decoding="async" /><figcaption>2026 Student Builder Program sample certificate, not an issued credential.</figcaption></figure>
       </div></section>
       <section className="sbp-section sbp-opportunity" aria-labelledby="opportunity-title"><div className="container sbp-editorial">
         <div><p className="sbp-eyebrow">Beyond these eight weeks</p><h2 id="opportunity-title">The next idea<br /><em>could be yours.</em></h2><p className="sbp-lead">An app. A platform. A tool. A game. A useful digital experience that begins with a problem you want to solve.</p><p>At the end of the program, participants can bring an exciting product idea to the HanovaDevs team. Selected promising ideas may receive guidance, development collaboration and potential investment after discussion and evaluation.</p><p>It is an opportunity to explore—not automatic funding or a promise of investment for every idea.</p><ol className="sbp-idea-path"><li>Bring an idea</li><li>Explore it together</li><li>Build a path forward</li></ol></div>

@@ -8,6 +8,7 @@ import { caseStudies } from '../../src/data/caseStudies.js'
 import { projectWorkflows } from '../../src/data/projectWorkflows.js'
 import { mojym } from '../../src/data/mojym.js'
 import { deskCapsule } from '../../src/data/deskcapsule.js'
+import { builderProgram } from '../../src/data/programOverview.js'
 import { academyHeroImage, academyPath } from '../../src/data/academy/identity.js'
 
 const template = await readFile('dist/index.html', 'utf8')
@@ -76,6 +77,7 @@ const portfolioImages = new Map([...caseStudies, ...projectWorkflows].map(item =
 portfolioImages.set(mojym.path, mojym.screenshots.map(shot => shot.src))
 portfolioImages.set(deskCapsule.path, Object.values(deskCapsule.screenshots).map(shot => shot.src))
 portfolioImages.set(academyPath, [academyHeroImage])
+portfolioImages.set(builderProgram.path, [builderProgram.certificateExample])
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${publicRoutes.map(route => {
   const images = portfolioImages.get(route) || []
   return `  <url><loc>${company.url}${route}</loc><lastmod>${routeModifiedAt(route) || company.reviewedAt}</lastmod>${images.map(image => `<image:image><image:loc>${company.url}${image}</image:loc></image:image>`).join('')}</url>`
