@@ -12,6 +12,13 @@ test('program roster, mentors, anchors, FAQs, assets and sharing work across res
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Build somethingthat matters.')
   await page.evaluate(() => document.fonts.ready)
   await expect(page.locator('.navbar__logo-full')).toBeVisible()
+  const wordmark = page.getByRole('img', { name: builderProgram.name, exact: true })
+  await expect(wordmark).toBeVisible()
+  expect((await wordmark.boundingBox()).width).toBeLessThanOrEqual(page.viewportSize().width)
+  await expect(page.getByText('2026 cohort · Completed', { exact: true })).toBeVisible()
+  await page.getByRole('link', { name: 'See certificates', exact: true }).click()
+  await expect(page).toHaveURL(/#certificates$/)
+  await expect(page.getByRole('link', { name: 'Verify a certificate' })).toHaveAttribute('href', builderProgram.verificationUrl)
   await expect(page.locator('.sbp-builder')).toHaveCount(13)
   expect(await page.locator('.sbp-builder').evaluateAll(cards => cards.map(card => card.dataset.builderId))).toEqual(Array.from({ length: 13 }, (_, index) => `HD-SB-${String(index + 1).padStart(3, '0')}`))
   for (const builder of studentBuilders) {

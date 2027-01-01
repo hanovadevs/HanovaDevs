@@ -31,7 +31,7 @@ export const programBenefits = [
   ['A portfolio with a story', 'Build evidence you can explain: what the project needed, what you contributed, and how you improved your work.'],
   ['GitHub collaboration', 'Relevant program repository access creates room to practise version control and collaborative development.'],
   ['Professional working habits', 'Practise communication, shared responsibility, receiving feedback and moving work forward together.'],
-  ['Certificates', 'Certificates are part of the program’s benefits. Issuance details will be communicated by the program team; this is not an externally accredited qualification.'],
+  ['Certificates', 'HanovaDevs has issued certificates of completion for the 2026 cohort. They recognise program completion and are not externally accredited qualifications.'],
   ['Small rewards along the journey', 'Small rewards celebrate effort and contribution. They are not a promised payment or a guaranteed reward for every participant.'],
   ['A possible path from idea to product', 'Selected promising ideas may receive further guidance, development collaboration and potential investment after discussion and evaluation.'],
 ]
@@ -44,9 +44,9 @@ export const programAppreciation = [
 
 export const programFaqs = [
   { question: 'Is the Student Builder Program virtual?', answer: 'Yes. HanovaDevs hosts the Student Builder Program virtually, connecting students with the team through practical project work and collaboration.' },
-  { question: 'How long does the program run?', answer: 'Approximately eight weeks within the October–December 2026 cohort window. October–December describes the cohort window, not three full months of program activity. Exact start and graduation dates are not announced on this page.' },
+  { question: 'How often does the program run?', answer: 'The Student Builder Program runs annually and lasts approximately eight weeks. The 2026 cohort ran within the October–December window and is complete. Dates for the next cohort have not been announced on this page.' },
   { question: 'What kind of experience do participants gain?', answer: 'Participants gain real industrial project exposure, teamwork, mentorship from HanovaDevs, and GitHub collaboration through relevant program repositories.' },
   { question: 'Can participants use their work in a portfolio?', answer: 'Approved contributions can support portfolio development, subject to project permissions. Private repositories, client code, confidential information and unapproved work must not be published.' },
-  { question: 'Are certificates and rewards part of the program?', answer: 'Yes. Certificates and small rewards are program benefits. The program team will communicate certificate issuance details. Rewards celebrate effort and contribution; amounts, formats and a reward for every participant are not guaranteed. Certificates are not an externally accredited qualification.' },
+  { question: 'Have certificates been issued for the 2026 cohort?', answer: 'Yes. HanovaDevs has issued certificates of completion for the 2026 cohort. Use the credential ID on an issued certificate to verify it through the HanovaDevs credential portal. These certificates are not externally accredited qualifications.' },
   { question: 'What happens to product ideas after the program?', answer: 'Participants can bring an idea for an app, platform, tool, game or another digital product. Selected promising ideas may be discussed for guidance, development collaboration and potential investment. Funding is not automatic and no investment amount or terms are promised.' },
 ]

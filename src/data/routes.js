@@ -8,6 +8,7 @@ import { clientStoriesUpdatedAt } from './clientStories.js'
 import { servicesReviewedAt } from './serviceExperiences.js'
 import { academyRoutes } from './academy/index.js'
 import { deskCapsule } from './deskcapsule.js'
+import { builderProgram } from './programOverview.js'
 
 export const serviceIds = services.map(service => service.id)
 export const publicRoutes = [
@@ -18,6 +19,7 @@ export const publicRoutes = [
   ...academyRoutes,
 ]
 export const routeModifiedAt = route => {
+  if (route === builderProgram.path) return builderProgram.reviewedAt
   if (route === '/products' || route === deskCapsule.path) return deskCapsule.modifiedAt
   if (route === '/' || route === '/team/noor-fatima' || academyRoutes.includes(route)) return '2026-12-10'
   if (['/projects', '/team/faizan-ahmad'].includes(route)) return '2026-12-06'

@@ -244,8 +244,11 @@ for (const route of publicRoutes) {
     assert.equal(document.querySelectorAll('.sbp-mentor').length, 4)
     assert.equal(document.querySelectorAll('.sbp-faq details').length, programFaqs.length)
     assert(!document.querySelector('.sbp-page').textContent.includes('@'), 'No public participant emails')
-    await access(`dist/program/student-builder-social.png`)
-    assert(document.querySelector('.sbp-recognition').textContent.includes('not an issued certificate'))
+    assert.equal(program.image, `${company.url}${builderProgram.logo}`)
+    assert(document.querySelector('#certificates').textContent.includes(builderProgram.completion))
+    assert(document.querySelector(`#certificates a[href="${builderProgram.verificationUrl}"]`))
+    await access('dist/program/student-builder-social-2026-complete.png')
+    assert(document.querySelector('.sbp-certificate figcaption').textContent.includes('not an issued credential'))
   }
   if (route === stepsy.path) {
     assert.equal(document.querySelectorAll('.stepsy-scene').length, stepsyScenes.length)

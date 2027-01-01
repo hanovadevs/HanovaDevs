@@ -30,20 +30,22 @@ await writeFile('public/program/certificate-sample.svg', certificate, 'utf8')
 await sharp(Buffer.from(certificate)).png().toFile('public/program/certificate-sample.png')
 
 const photo = `data:image/jpeg;base64,${(await sharp('public/program/builder-workspace-1200.webp').jpeg({ quality: 85 }).toBuffer()).toString('base64')}`
+const programLogo = `data:image/png;base64,${(await sharp('public/program/student-builder-logo-960.webp').png().toBuffer()).toString('base64')}`
 const social = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
 <title>HanovaDevs Student Builder Program social preview</title><defs><clipPath id="photo"><path d="M800 65C950 25 1180 130 1180 295V575H745V245C745 165 758 90 800 65Z"/></clipPath></defs>
-<rect width="1200" height="630" fill="#faf9f4"/><ellipse cx="1130" cy="245" rx="500" ry="500" fill="#e4eee6"/><ellipse cx="1190" cy="265" rx="500" ry="490" fill="none" stroke="#b7d0c1"/>
-<image href="${logo}" x="38" y="20" width="270" height="104"/>
-<text x="62" y="173" fill="#0a766f" font-family="Arial,sans-serif" font-size="17" letter-spacing="2">STUDENT BUILDER PROGRAM</text>
+<rect width="1200" height="630" fill="#f6fbfc"/><ellipse cx="1130" cy="245" rx="500" ry="500" fill="#dcf4f6"/><ellipse cx="1190" cy="265" rx="500" ry="490" fill="none" stroke="#badce3"/>
+<image href="${programLogo}" x="62" y="42" width="440" height="106"/>
+<text x="62" y="177" fill="#006775" font-family="Arial,sans-serif" font-size="17" letter-spacing="2">AN ANNUAL PROGRAM BY HANOVADEVS</text>
 <text x="58" y="263" fill="#071a2b" font-family="Arial,sans-serif" font-size="69">Build something</text>
-<text x="58" y="345" fill="#0a766f" font-family="Arial,sans-serif" font-size="69">that matters.</text>
+<text x="58" y="345" fill="#006775" font-family="Arial,sans-serif" font-size="69">that matters.</text>
 <text x="62" y="424" fill="#465e69" font-family="Arial,sans-serif" font-size="22">Real projects. Mentorship. A shared journey.</text>
-<text x="62" y="502" fill="#071a2b" font-family="Arial,sans-serif" font-size="24">October–December 2026</text>
-<text x="62" y="543" fill="#465e69" font-family="Arial,sans-serif" font-size="21">8-week virtual program</text>
+<rect x="62" y="476" width="6" height="73" fill="#ff6c50"/>
+<text x="83" y="502" fill="#052333" font-family="Arial,sans-serif" font-size="24">2026 cohort completed</text>
+<text x="83" y="538" fill="#405a67" font-family="Arial,sans-serif" font-size="21">Certificates of completion issued</text>
 <image href="${photo}" x="680" y="65" width="720" height="510" preserveAspectRatio="xMidYMid slice" clip-path="url(#photo)"/>
 <text x="64" y="602" fill="#465e69" font-family="Arial,sans-serif" font-size="17">hanovadevs.com/student-builder-program</text>
 <text x="968" y="604" text-anchor="middle" fill="#465e69" font-family="Arial,sans-serif" font-size="11">Illustrative workspace · not actual cohort photography</text>
 </svg>`
 await writeFile('public/program/student-builder-social.svg', social, 'utf8')
-await sharp(Buffer.from(social)).png().toFile('public/program/student-builder-social.png')
+await sharp(Buffer.from(social)).png().toFile('public/program/student-builder-social-2026-complete.png')
 console.log('Prepared six responsive workspace images, branded sample certificate and social preview.')
